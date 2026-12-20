@@ -4,7 +4,7 @@
     "slug": "RPS_bonshua_android",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/RPS_bonshua_logo.png",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0C110F",
     "ios": {
@@ -13,15 +13,14 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#0C110F",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/RPS_bonshua_logo.png",
+        "backgroundImage": "./assets/android-icon-background.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.benjaminrupcic.bonshua"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/RPS_bonshua_logo.png"
     },
     "extra": {
       "eas": {
@@ -33,11 +32,17 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#0C110F",
-          "image": "./assets/splash-icon.png",
+          "image": "./assets/RPS_bonshua_logo.png",
           "imageWidth": 200,
           "resizeMode": "contain"
         }
       ]
-    ]
+    ],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/f25318d4-06ab-4915-99d1-9de27cec2e5c"
+    }
   }
 }
