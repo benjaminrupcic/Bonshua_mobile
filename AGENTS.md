@@ -1,41 +1,24 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# AGENTS.md — Bonshua (Android / Expo)
 
-## Expo has changed — do not trust your training data
+## Pregled projekta
+Bonshua je samostojna Android aplikacija za jutranjo rutino, zgrajena z **Expo**, **React Native** in **TypeScriptom**. Cilj je prenesti celotno funkcionalnost, logiko shranjevanja in estetiko spletne aplikacije `RPS_bonshua` v hitro, čisto in nativno mobilno izkušnjo.
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
+- **Ime aplikacije:** Bonshua
+- **Paket (Android):** `com.benjaminrupcic.bonshua`
+- **Glavna mapa projekta:** `RPS_bonshua_android`
+- **Ciljni izhod:** `.apk` prek `eas build -p android --profile preview`
 
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
+## Expo, EAS in API pravila
+- Ne zanašaj se na zastarele Expo ali React Native API-je iz spomina. Pred večjimi posegi v API-je preveri različico `expo` v `package.json` in ustrezno dokumentacijo (`https://docs.expo.dev/`).
+- Če `ios/` in `android/` ne obstajata, ju ne ustvarjaj ali urejaj ročno. Nativne nastavitve urejaj v `app.json`, `eas.json` in prek config pluginov.
+- Za nameščanje paketov vedno uporabi `npx expo install <paket>` (namesto `npm/yarn/pnpm/bun add`), da se ohranijo združljive različice.
+- Pri paketih z nativno kodo upoštevaj, da Expo Go nima vseh vgrajenih modulov; spremembe se preverjajo in testirajo prek development/preview builda.
+- Pri EAS gradnjah ohrani obstoječi `projectId` v `app.json` in ne spreminjaj `preview` profila v `eas.json` brez razloga (`buildType: "apk"`).
 
-## Commands
-
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
-
+## Ukazi in preverjanje
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
-```
-
-Run lint and typecheck before declaring any task done.
-
-## Navigation & Routing
-
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
-
-## Building with EAS
-
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
-
-## Rules
-
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+npx expo install <package>
+npx expo start
+npx tsc --noEmit            # obvezno pred zaključkom (0 napak)
+npx expo-doctor             # diagnostika odvisnosti in konfiguracije
+npx expo install --fix      # usklajevanje verzij paketov
