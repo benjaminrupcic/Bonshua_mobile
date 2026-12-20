@@ -36,7 +36,7 @@ export function ReceptiZaslon() {
 
       <View style={stili.uvodKartica}>
         <View style={stili.uvodIkona}>
-          <IkonaZajtrk velikost={18} barva={barve.zelena} />
+          <IkonaZajtrk velikost={18} barva={barve.poudarek} />
         </View>
         <Text style={stili.uvodBesedilo}>
           Preprosti zajtrki, pripravljeni v nekaj minutah, ki ti dajo energijo
@@ -80,7 +80,7 @@ const stili = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obrobaMocna,
     borderRadius: zaobljenost.lg,
@@ -97,7 +97,7 @@ const stili = StyleSheet.create({
   },
   uvodBesedilo: {
     flex: 1,
-    color: barve.tekstMehak,
+    color: barve.tekstMehki,
     fontSize: 12.5,
     lineHeight: 19,
   },
@@ -118,14 +118,14 @@ const stili = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obrobaMocna,
     alignItems: 'center',
     justifyContent: 'center',
   },
   stevilkaBesedilo: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 12.5,
     fontWeight: '800',
   },
@@ -146,32 +146,32 @@ const stili = StyleSheet.create({
     marginTop: 7,
   },
   oznaka: {
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderRadius: zaobljenost.polna,
     paddingHorizontal: 8,
     paddingVertical: 3,
   },
   oznakaBesedilo: {
-    color: barve.zelenaSvetla,
+    color: barve.poudarek,
     fontSize: 10.5,
     fontWeight: '700',
   },
   karticaOpis: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 13,
     lineHeight: 20,
     marginTop: 12,
   },
   casOznaka: {
     alignSelf: 'flex-start',
-    backgroundColor: barve.zlataProsojna,
+    backgroundColor: barve.povrsina,
     borderRadius: zaobljenost.polna,
     paddingHorizontal: 10,
     paddingVertical: 5,
     marginTop: 14,
   },
   casBesedilo: {
-    color: barve.zlata,
+    color: barve.poudarek,
     fontSize: 11.5,
     fontWeight: '700',
   },

@@ -15,7 +15,7 @@ export function NalogaKartica({ naloga, opravljena, onPritisni }: Props) {
   return (
     <Pressable
       onPress={onPritisni}
-      android_ripple={{ color: barve.pritiskZeleni }}
+      android_ripple={{ color: barve.povrsina }}
       style={({ pressed }) => [
         stili.kartica,
         opravljena && stili.karticaOpravljena,
@@ -35,7 +35,7 @@ export function NalogaKartica({ naloga, opravljena, onPritisni }: Props) {
         <IkonaNaloge
           vrsta={naloga.ikona}
           velikost={20}
-          barva={opravljena ? barve.zelenaTemna : barve.zelena}
+          barva={opravljena ? barve.tekstNaPrimarni : barve.poudarek}
         />
       </View>
 
@@ -50,7 +50,7 @@ export function NalogaKartica({ naloga, opravljena, onPritisni }: Props) {
 
       <View style={[stili.krog, opravljena && stili.krogOpravljen]}>
         {opravljena ? (
-          <IkonaKljukica velikost={15} barva={barve.zelenaTemna} debelina={3} />
+          <IkonaKljukica velikost={15} barva={barve.tekstNaPrimarni} debelina={3} />
         ) : null}
       </View>
     </Pressable>
@@ -72,7 +72,7 @@ const stili = StyleSheet.create({
     overflow: 'hidden',
   },
   karticaOpravljena: {
-    backgroundColor: barve.karticaOpravljena,
+    backgroundColor: barve.povrsina,
     borderColor: barve.obrobaMocna,
   },
   pritisnjena: {
@@ -82,12 +82,12 @@ const stili = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     alignItems: 'center',
     justifyContent: 'center',
   },
   ikonaOkvirOpravljen: {
-    backgroundColor: barve.zelena,
+    backgroundColor: barve.primarna,
   },
   besediloOkvir: {
     flex: 1,
@@ -99,11 +99,11 @@ const stili = StyleSheet.create({
     lineHeight: 20,
   },
   nazivOpravljen: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     textDecorationLine: 'line-through',
   },
   opis: {
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 12.5,
     lineHeight: 17,
     marginTop: 2,
@@ -113,12 +113,12 @@ const stili = StyleSheet.create({
     height: 26,
     borderRadius: 13,
     borderWidth: 2,
-    borderColor: barve.obrobaZelena,
+    borderColor: barve.primarna,
     alignItems: 'center',
     justifyContent: 'center',
   },
   krogOpravljen: {
-    backgroundColor: barve.zelena,
-    borderColor: barve.zelena,
+    backgroundColor: barve.primarna,
+    borderColor: barve.primarna,
   },
 });

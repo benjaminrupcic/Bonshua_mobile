@@ -13,8 +13,8 @@ type Props = {
 export function VrsticaNapredka({
   odstotek,
   visina = 10,
-  barva = barve.zelena,
-  ozadje = barve.progaOzadje,
+  barva = barve.poudarek,
+  ozadje = barve.povrsina,
 }: Props) {
   const varenOdstotek = Math.max(0, Math.min(100, Math.round(odstotek)));
 

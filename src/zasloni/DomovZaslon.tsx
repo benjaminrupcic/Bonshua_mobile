@@ -54,7 +54,7 @@ export function DomovZaslon() {
       </View>
 
       <View style={stili.datumVrstica}>
-        <IkonaKoledar velikost={14} barva={barve.mutedTemna} />
+        <IkonaKoledar velikost={14} barva={barve.tekstTemen} />
         <Text style={stili.datum}>{dolgiDatum(danes)}</Text>
       </View>
 
@@ -79,13 +79,13 @@ export function DomovZaslon() {
               : `Še ${ostane} ${oblikaNalog(ostane)} do polnega bambusa.`}
           </Text>
           {zaporedje > 0 ? (
-            <View style={stili.zlataOznaka}>
+            <View style={stili.poudarjenaOznaka}>
               <IkonaOgenj
                 velikost={12}
-                barva={barve.zlata}
+                barva={barve.poudarek}
                 debelina={2.2}
               />
-              <Text style={stili.zlataOznakaBesedilo}>
+              <Text style={stili.poudarjenaOznakaBesedilo}>
                 {zaporedje} {oblikaDni(zaporedje)} zapored
               </Text>
             </View>
@@ -96,7 +96,7 @@ export function DomovZaslon() {
       {/* Misel dneva */}
       <View style={stili.miselKartica}>
         <View style={stili.miselGlava}>
-          <IkonaIskra velikost={13} barva={barve.zelena} />
+          <IkonaIskra velikost={13} barva={barve.poudarek} />
           <Text style={stili.miselOznaka}>MISEL DNEVA</Text>
         </View>
         <Text style={stili.miselBesedilo}>„{misel}“</Text>
@@ -130,7 +130,7 @@ export function DomovZaslon() {
 
       {vseOpravljeno ? (
         <View style={stili.zakljucek}>
-          <IkonaBambus velikost={18} barva={barve.zelena} />
+          <IkonaBambus velikost={18} barva={barve.poudarek} />
           <Text style={stili.zakljucekBesedilo}>
             Odlično jutro! Vseh 7 nalog je opravljenih.
           </Text>
@@ -156,7 +156,7 @@ const stili = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   pozdrav: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -171,14 +171,14 @@ const stili = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 23,
-    backgroundColor: barve.zelenaProsojnaMocna,
+    backgroundColor: barve.povrsina,
     borderWidth: 1.5,
     borderColor: barve.obrobaMocna,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarBesedilo: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 19,
     fontWeight: '800',
   },
@@ -189,7 +189,7 @@ const stili = StyleSheet.create({
     marginBottom: 20,
   },
   datum: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12.5,
   },
   napredekKartica: {
@@ -216,12 +216,12 @@ const stili = StyleSheet.create({
     fontWeight: '700',
   },
   napredekOpis: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12.5,
     marginTop: 3,
   },
   odstotek: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 29,
     fontWeight: '800',
     letterSpacing: -0.6,
@@ -235,21 +235,21 @@ const stili = StyleSheet.create({
   },
   napredekNogaBesedilo: {
     flex: 1,
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12.5,
     lineHeight: 17,
   },
-  zlataOznaka: {
+  poudarjenaOznaka: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: barve.zlataProsojna,
+    backgroundColor: barve.povrsina,
     borderRadius: zaobljenost.polna,
     paddingHorizontal: 9,
     paddingVertical: 4,
   },
-  zlataOznakaBesedilo: {
-    color: barve.zlata,
+  poudarjenaOznakaBesedilo: {
+    color: barve.poudarek,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -258,7 +258,7 @@ const stili = StyleSheet.create({
     borderWidth: 1,
     borderColor: barve.obroba,
     borderLeftWidth: 3,
-    borderLeftColor: barve.zelena,
+    borderLeftColor: barve.primarna,
     borderRadius: zaobljenost.lg,
     padding: razmiki.lg,
     marginBottom: 24,
@@ -270,13 +270,13 @@ const stili = StyleSheet.create({
     marginBottom: 8,
   },
   miselOznaka: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 10.5,
     fontWeight: '800',
     letterSpacing: 1.4,
   },
   miselBesedilo: {
-    color: barve.tekstMehak,
+    color: barve.tekstMehki,
     fontSize: 14,
     lineHeight: 22,
     fontStyle: 'italic',
@@ -294,7 +294,7 @@ const stili = StyleSheet.create({
     letterSpacing: -0.2,
   },
   stevec: {
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obroba,
     borderRadius: zaobljenost.polna,
@@ -302,22 +302,22 @@ const stili = StyleSheet.create({
     paddingVertical: 4,
   },
   stevecPoln: {
-    backgroundColor: barve.zelena,
-    borderColor: barve.zelena,
+    backgroundColor: barve.primarna,
+    borderColor: barve.primarna,
   },
   stevecBesedilo: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 11.5,
     fontWeight: '700',
   },
   stevecBesediloPoln: {
-    color: barve.zelenaTemna,
+    color: barve.tekstNaPrimarni,
   },
   zakljucek: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obrobaMocna,
     borderRadius: zaobljenost.md,
@@ -326,7 +326,7 @@ const stili = StyleSheet.create({
   },
   zakljucekBesedilo: {
     flex: 1,
-    color: barve.zelenaSvetla,
+    color: barve.poudarek,
     fontSize: 12.5,
     fontWeight: '600',
     lineHeight: 18,

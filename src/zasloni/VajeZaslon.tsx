@@ -103,14 +103,14 @@ export function VajeZaslon() {
       <PanelVaj
         naslov="7 jutranjih razteznih vaj"
         oznaka="Trajanje: ~10 min"
-        ikona={<IkonaRaztezanje velikost={20} barva={barve.zelena} />}
+        ikona={<IkonaRaztezanje velikost={20} barva={barve.poudarek} />}
         vaje={RAZTEZNE_VAJE}
       />
 
       <PanelVaj
         naslov="4 dihalne tehnike"
         oznaka="Fokus in energija"
-        ikona={<IkonaDihanje velikost={20} barva={barve.zelena} />}
+        ikona={<IkonaDihanje velikost={20} barva={barve.poudarek} />}
         vaje={DIHALNE_TEHNIKE}
       />
     </Zaslon>
@@ -136,7 +136,7 @@ const stili = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obrobaSibka,
     alignItems: 'center',
@@ -152,7 +152,7 @@ const stili = StyleSheet.create({
     letterSpacing: -0.2,
   },
   panelOznaka: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 11.5,
     fontWeight: '700',
     marginTop: 2,
@@ -176,7 +176,7 @@ const stili = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obrobaMocna,
     alignItems: 'center',
@@ -184,7 +184,7 @@ const stili = StyleSheet.create({
     marginTop: 1,
   },
   stevilkaBesedilo: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -204,19 +204,19 @@ const stili = StyleSheet.create({
     lineHeight: 20,
   },
   trajanjeOznaka: {
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderRadius: zaobljenost.polna,
     paddingHorizontal: 8,
     paddingVertical: 3,
     marginTop: 1,
   },
   trajanjeBesedilo: {
-    color: barve.zelenaSvetla,
+    color: barve.poudarek,
     fontSize: 10.5,
     fontWeight: '700',
   },
   vajaOpis: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12.5,
     lineHeight: 19,
     marginTop: 4,

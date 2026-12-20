@@ -95,7 +95,7 @@ export function ProfilZaslon() {
           <View style={stili.pregledLocilo} />
           <View style={stili.pregledElement}>
             <View style={stili.pregledZaporedjeVrstica}>
-              <IkonaOgenj velikost={16} barva={barve.zlata} />
+              <IkonaOgenj velikost={16} barva={barve.poudarek} />
               <Text style={stili.pregledVrednost}>{zaporedje}</Text>
             </View>
             <Text style={stili.pregledOznaka}>
@@ -116,8 +116,8 @@ export function ProfilZaslon() {
           accessibilityRole="button"
           accessibilityLabel="Ponastavi današnji dan"
         >
-          <View style={stili.akcijaIkonaZlata}>
-            <IkonaPonastavi velikost={18} barva={barve.zlata} />
+          <View style={stili.akcijaIkonaPoudarek}>
+            <IkonaPonastavi velikost={18} barva={barve.poudarek} />
           </View>
           <View style={stili.akcijaBesedilo}>
             <Text style={stili.akcijaNaslov}>Ponastavi današnji dan</Text>
@@ -139,7 +139,7 @@ export function ProfilZaslon() {
           accessibilityLabel="Odjava"
         >
           <View style={stili.akcijaIkonaNevarnost}>
-            <IkonaOdjava velikost={18} barva={barve.nevarnost} />
+            <IkonaOdjava velikost={18} barva={barve.opozorilo} />
           </View>
           <View style={stili.akcijaBesedilo}>
             <Text style={[stili.akcijaNaslov, stili.akcijaNaslovNevarnost]}>
@@ -165,7 +165,7 @@ export function ProfilZaslon() {
           Sledi svojemu ritmu, gradi zdrave navade in rasti hitro kakor bambus.
         </Text>
         <View style={stili.onasNoga}>
-          <IkonaKljucavnica velikost={15} barva={barve.mutedTemna} />
+          <IkonaKljucavnica velikost={15} barva={barve.tekstTemen} />
           <Text style={stili.onasNogaBesedilo}>
             Vsi podatki so shranjeni lokalno na tej napravi in se ne pošiljajo v
             splet.
@@ -191,7 +191,7 @@ const stili = StyleSheet.create({
     width: 76,
     height: 76,
     borderRadius: 38,
-    backgroundColor: barve.zelenaProsojnaMocna,
+    backgroundColor: barve.povrsina,
     borderWidth: 2,
     borderColor: barve.obrobaMocna,
     alignItems: 'center',
@@ -199,7 +199,7 @@ const stili = StyleSheet.create({
     marginBottom: razmiki.md,
   },
   avatarVelikiBesedilo: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 30,
     fontWeight: '800',
   },
@@ -211,7 +211,7 @@ const stili = StyleSheet.create({
     textAlign: 'center',
   },
   clanOd: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12.5,
     marginTop: 4,
     textAlign: 'center',
@@ -245,13 +245,13 @@ const stili = StyleSheet.create({
     fontWeight: '800',
   },
   pregledOznaka: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 11.5,
     marginTop: 3,
     textAlign: 'center',
   },
   razdelekNaslov: {
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 11,
     fontWeight: '800',
     letterSpacing: 1.5,
@@ -275,11 +275,11 @@ const stili = StyleSheet.create({
   pritisnjeno: {
     opacity: 0.75,
   },
-  akcijaIkonaZlata: {
+  akcijaIkonaPoudarek: {
     width: 38,
     height: 38,
     borderRadius: 12,
-    backgroundColor: barve.zlataProsojna,
+    backgroundColor: barve.povrsina,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -287,7 +287,7 @@ const stili = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 12,
-    backgroundColor: barve.nevarnostProsojna,
+    backgroundColor: barve.povrsina,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -300,10 +300,10 @@ const stili = StyleSheet.create({
     fontWeight: '700',
   },
   akcijaNaslovNevarnost: {
-    color: barve.nevarnostSvetla,
+    color: barve.opozorilo,
   },
   akcijaOpis: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12,
     lineHeight: 17,
     marginTop: 3,
@@ -322,7 +322,7 @@ const stili = StyleSheet.create({
     marginBottom: 14,
   },
   onasOpis: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12.5,
     lineHeight: 19,
     marginTop: 12,
@@ -338,12 +338,12 @@ const stili = StyleSheet.create({
   },
   onasNogaBesedilo: {
     flex: 1,
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 11.5,
     lineHeight: 17,
   },
   verzija: {
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 11,
     textAlign: 'center',
     marginBottom: 4,

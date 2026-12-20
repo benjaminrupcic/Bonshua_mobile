@@ -6,7 +6,6 @@ import Svg, {
   G,
   LinearGradient,
   Path,
-  RadialGradient,
   Rect,
   Stop,
 } from 'react-native-svg';
@@ -15,7 +14,7 @@ import { barveBambusa } from '../teme';
 type Props = {
   // 0–7: koliko današnjih nalog je opravljenih.
   stopnja: number;
-  // Zaporedni zaključeni dnevi (za zlate iskrice).
+  // Zaporedni zaključeni dnevi (za iskrice).
   zaporedje: number;
   visina?: number;
 };
@@ -24,18 +23,16 @@ type IskricaProps = {
   x: number;
   y: number;
   velikost: number;
-  opacnost: number;
 };
 
-// Štirikraka zlata iskrica kot vektorska pot.
-function Iskrica({ x, y, velikost, opacnost }: IskricaProps) {
+// Štirikraka iskrica kot vektorska pot.
+function Iskrica({ x, y, velikost }: IskricaProps) {
   const notranja = velikost * 0.28;
 
   return (
     <Path
       d={`M${x} ${y - velikost} L${x + notranja} ${y - notranja} L${x + velikost} ${y} L${x + notranja} ${y + notranja} L${x} ${y + velikost} L${x - notranja} ${y + notranja} L${x - velikost} ${y} L${x - notranja} ${y - notranja} Z`}
       fill={barveBambusa.iskrica}
-      opacity={opacnost}
     />
   );
 }
@@ -64,7 +61,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
     }).start();
   }, [raven, animacija]);
 
-  const mocSijaja = 0.35 + (raven / 7) * 0.65;
   const imaIskrice = zaporednih >= 3;
   const imaVecIskric = zaporednih >= 7;
 
@@ -114,29 +110,10 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
             <Stop offset="0.5" stopColor={barveBambusa.lonecSrednji} />
             <Stop offset="1" stopColor={barveBambusa.lonecGloboko} />
           </LinearGradient>
-          <RadialGradient
-            id="bambus-sijaj"
-            cx="50%"
-            cy="50%"
-            r="50%"
-          >
-            <Stop offset="0" stopColor={barveBambusa.sijaj} stopOpacity="0.22" />
-            <Stop offset="1" stopColor={barveBambusa.sijaj} stopOpacity="0" />
-          </RadialGradient>
         </Defs>
 
-        {/* Svetlobni sijaj za bambusom */}
-        <Ellipse
-          cx="100"
-          cy="132"
-          rx="88"
-          ry="104"
-          fill="url(#bambus-sijaj)"
-          opacity={mocSijaja}
-        />
-
         {/* Senca in lonček */}
-        <Ellipse cx="100" cy="242" rx="55" ry="10" fill={barveBambusa.senca} opacity="0.65" />
+        <Ellipse cx="100" cy="242" rx="55" ry="10" fill={barveBambusa.senca} />
         <Path
           d="M70 239h60l-9 19H79z"
           fill="url(#bambus-lonec)"
@@ -149,7 +126,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
           d="M85 250v5m30-5v5"
           stroke={barveBambusa.lonecRob}
           strokeWidth={2}
-          opacity={0.7}
           strokeLinecap="round"
         />
 
@@ -178,7 +154,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloNotranjiRob}
               strokeWidth={2.2}
               strokeLinecap="round"
-              opacity={0.85}
             />
             <Path
               d="M90.5 215.3q9.5 3.7 19 0"
@@ -186,7 +161,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloOdsev}
               strokeWidth={1}
               strokeLinecap="round"
-              opacity={0.5}
             />
             <Ellipse
               cx="100"
@@ -197,7 +171,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloObroba}
               strokeWidth={1.2}
             />
-            <Ellipse cx="100" cy="212.3" rx="7" ry="1.1" fill={barveBambusa.stebloVrh} opacity={0.35} />
           </G>
         ) : null}
 
@@ -217,7 +190,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloNotranjiRob}
               strokeWidth={2.2}
               strokeLinecap="round"
-              opacity={0.85}
             />
             <Path
               d="M91.4 188.2q8.6 3.5 17.2 0"
@@ -225,7 +197,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloOdsev}
               strokeWidth={1}
               strokeLinecap="round"
-              opacity={0.5}
             />
             <Ellipse
               cx="100"
@@ -236,7 +207,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloObroba}
               strokeWidth={1.2}
             />
-            <Ellipse cx="100" cy="185.3" rx="6.4" ry="1.1" fill={barveBambusa.stebloVrh} opacity={0.35} />
           </G>
         ) : null}
 
@@ -256,7 +226,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloNotranjiRob}
               strokeWidth={2}
               strokeLinecap="round"
-              opacity={0.85}
             />
             <Path
               d="M92.3 161.2q7.7 3.4 15.4 0"
@@ -264,7 +233,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloOdsev}
               strokeWidth={0.95}
               strokeLinecap="round"
-              opacity={0.5}
             />
             <Ellipse
               cx="100"
@@ -275,7 +243,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloObroba}
               strokeWidth={1.2}
             />
-            <Ellipse cx="100" cy="158.3" rx="5.8" ry="1" fill={barveBambusa.stebloVrh} opacity={0.35} />
           </G>
         ) : null}
 
@@ -295,7 +262,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloNotranjiRob}
               strokeWidth={2}
               strokeLinecap="round"
-              opacity={0.85}
             />
             <Path
               d="M93.1 134.2q6.9 3.2 13.8 0"
@@ -303,7 +269,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloOdsev}
               strokeWidth={0.95}
               strokeLinecap="round"
-              opacity={0.5}
             />
             <Ellipse
               cx="100"
@@ -314,7 +279,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloObroba}
               strokeWidth={1.2}
             />
-            <Ellipse cx="100" cy="131.3" rx="5.2" ry="1" fill={barveBambusa.stebloVrh} opacity={0.35} />
           </G>
         ) : null}
 
@@ -334,7 +298,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloNotranjiRob}
               strokeWidth={1.9}
               strokeLinecap="round"
-              opacity={0.85}
             />
             <Path
               d="M94 107.1q6 3.1 12 0"
@@ -342,7 +305,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloOdsev}
               strokeWidth={0.9}
               strokeLinecap="round"
-              opacity={0.5}
             />
             <Ellipse
               cx="100"
@@ -353,7 +315,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloObroba}
               strokeWidth={1.2}
             />
-            <Ellipse cx="100" cy="104.3" rx="4.6" ry="0.95" fill={barveBambusa.stebloVrh} opacity={0.35} />
           </G>
         ) : null}
 
@@ -373,7 +334,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloNotranjiRob}
               strokeWidth={1.8}
               strokeLinecap="round"
-              opacity={0.85}
             />
             <Path
               d="M94.7 80.1q5.3 2.9 10.6 0"
@@ -381,7 +341,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloOdsev}
               strokeWidth={0.9}
               strokeLinecap="round"
-              opacity={0.5}
             />
             <Ellipse
               cx="100"
@@ -392,7 +351,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloObroba}
               strokeWidth={1.2}
             />
-            <Ellipse cx="100" cy="77.3" rx="4" ry="0.9" fill={barveBambusa.stebloVrh} opacity={0.35} />
           </G>
         ) : null}
 
@@ -412,7 +370,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloNotranjiRob}
               strokeWidth={1.7}
               strokeLinecap="round"
-              opacity={0.85}
             />
             <Path
               d="M95.6 53q4.4 2.6 8.8 0"
@@ -420,7 +377,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloOdsev}
               strokeWidth={0.85}
               strokeLinecap="round"
-              opacity={0.5}
             />
             <Ellipse
               cx="100"
@@ -431,7 +387,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               stroke={barveBambusa.stebloObroba}
               strokeWidth={1.2}
             />
-            <Ellipse cx="100" cy="50.3" rx="3.4" ry="0.85" fill={barveBambusa.stebloVrh} opacity={0.35} />
           </G>
         ) : null}
 
@@ -457,7 +412,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               fill="none"
               stroke={barveBambusa.listZila}
               strokeWidth={0.8}
-              opacity={0.5}
               strokeLinecap="round"
             />
           </G>
@@ -485,7 +439,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               fill="none"
               stroke={barveBambusa.listZila}
               strokeWidth={0.8}
-              opacity={0.5}
               strokeLinecap="round"
             />
           </G>
@@ -513,7 +466,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               fill="none"
               stroke={barveBambusa.listZila}
               strokeWidth={0.8}
-              opacity={0.5}
               strokeLinecap="round"
             />
           </G>
@@ -541,7 +493,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               fill="none"
               stroke={barveBambusa.listZila}
               strokeWidth={0.8}
-              opacity={0.5}
               strokeLinecap="round"
             />
           </G>
@@ -576,7 +527,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               fill="none"
               stroke={barveBambusa.listZila}
               strokeWidth={0.8}
-              opacity={0.5}
               strokeLinecap="round"
             />
           </G>
@@ -611,7 +561,6 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
               fill="none"
               stroke={barveBambusa.listZila}
               strokeWidth={0.8}
-              opacity={0.5}
               strokeLinecap="round"
             />
           </G>
@@ -651,18 +600,18 @@ export function Bambus({ stopnja, zaporedje, visina = 300 }: Props) {
           </G>
         ) : null}
 
-        {/* Zlate iskrice za vztrajnost (3+ oziroma 7+ zaporednih dni) */}
+        {/* Iskrice za vztrajnost (3+ oziroma 7+ zaporednih dni) */}
         {imaIskrice ? (
           <G>
-            <Iskrica x={34} y={64} velikost={11} opacnost={0.9} />
-            <Iskrica x={168} y={88} velikost={13} opacnost={0.85} />
-            <Iskrica x={46} y={24} velikost={8} opacnost={0.75} />
+            <Iskrica x={34} y={64} velikost={11} />
+            <Iskrica x={168} y={88} velikost={13} />
+            <Iskrica x={46} y={24} velikost={8} />
           </G>
         ) : null}
         {imaVecIskric ? (
           <G>
-            <Iskrica x={170} y={130} velikost={9} opacnost={0.8} />
-            <Iskrica x={28} y={112} velikost={7} opacnost={0.7} />
+            <Iskrica x={170} y={130} velikost={9} />
+            <Iskrica x={28} y={112} velikost={7} />
           </G>
         ) : null}
       </Svg>

@@ -15,7 +15,7 @@ type ZnakProps = {
 };
 
 // Čist vektorski znak Bonshua: tri bambusova stebla, ki rastejo v korakih,
-// z listi in zlato iskrico – po vzoru spletnega logotipa.
+// z listi in iskrico – po vzoru spletnega logotipa.
 export function LogotipZnak({ velikost = 44 }: ZnakProps) {
   return (
     <Svg
@@ -45,7 +45,7 @@ export function LogotipZnak({ velikost = 44 }: ZnakProps) {
       />
 
       {/* Tla pod bambusom */}
-      <Rect x="13" y="47" width="38" height="3" rx="1.5" fill={barve.zelena} opacity={0.75} />
+      <Rect x="13" y="47" width="38" height="3" rx="1.5" fill={barve.primarna} />
 
       {/* Levo steblo (najnižje) */}
       <Rect x="17" y="35" width="7" height="12" rx="3.5" fill="url(#logotip-steblo)" />
@@ -83,8 +83,8 @@ export function LogotipZnak({ velikost = 44 }: ZnakProps) {
         strokeWidth="1.3"
       />
 
-      {/* Zlata iskrica ob vrhu */}
-      <Circle cx="52.5" cy="9.6" r="1.7" fill={barve.zlata} />
+      {/* Iskrica ob vrhu */}
+      <Circle cx="52.5" cy="9.6" r="1.7" fill={barve.poudarek} />
     </Svg>
   );
 }
@@ -127,7 +127,7 @@ const stili = StyleSheet.create({
     lineHeight: 20,
   },
   podnaslov: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 10.5,
     marginTop: 1,
   },

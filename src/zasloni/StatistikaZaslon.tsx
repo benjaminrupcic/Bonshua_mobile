@@ -46,15 +46,15 @@ export function StatistikaZaslon() {
 
       <View style={stili.vrsticaKartic}>
         <KarticaStatistike
-          ikona={<IkonaOgenj velikost={18} barva={barve.zlata} />}
-          ozadjeIkone={barve.zlataProsojna}
+          ikona={<IkonaOgenj velikost={18} barva={barve.poudarek} />}
+          ozadjeIkone={barve.povrsina}
           vrednost={String(zaporedje)}
           enota={oblikaDni(zaporedje)}
           oznaka="Zaporedni dnevi"
         />
         <KarticaStatistike
-          ikona={<IkonaBambus velikost={18} barva={barve.zelena} />}
-          ozadjeIkone={barve.zelenaProsojna}
+          ikona={<IkonaBambus velikost={18} barva={barve.poudarek} />}
+          ozadjeIkone={barve.povrsina}
           vrednost={String(zakljuceniDnevi)}
           enota={oblikaDni(zakljuceniDnevi)}
           oznaka="Zaključeni dnevi (7/7)"
@@ -63,15 +63,15 @@ export function StatistikaZaslon() {
 
       <View style={stili.vrsticaKartic}>
         <KarticaStatistike
-          ikona={<IkonaStatistika velikost={18} barva={barve.zelena} />}
-          ozadjeIkone={barve.zelenaProsojna}
+          ikona={<IkonaStatistika velikost={18} barva={barve.poudarek} />}
+          ozadjeIkone={barve.povrsina}
           vrednost={String(skupajNalog)}
           enota={oblikaNalog(skupajNalog)}
           oznaka="Skupaj opravljene naloge"
         />
         <KarticaStatistike
-          ikona={<IkonaKoledar velikost={18} barva={barve.zelena} />}
-          ozadjeIkone={barve.zelenaProsojna}
+          ikona={<IkonaKoledar velikost={18} barva={barve.poudarek} />}
+          ozadjeIkone={barve.povrsina}
           vrednost={String(aktivniDnevi)}
           enota={oblikaDni(aktivniDnevi)}
           oznaka="Aktivni dnevi"
@@ -124,7 +124,7 @@ export function StatistikaZaslon() {
                   <IkonaNaloge
                     vrsta={zapis.naloga.ikona}
                     velikost={16}
-                    barva={barve.zelena}
+                    barva={barve.poudarek}
                   />
                 </View>
                 <Text style={stili.nalogaIme} numberOfLines={1}>
@@ -166,7 +166,7 @@ const stili = StyleSheet.create({
     fontWeight: '800',
   },
   karticaPodnaslov: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12.5,
     lineHeight: 18,
     marginTop: 4,
@@ -181,7 +181,7 @@ const stili = StyleSheet.create({
     flex: 1,
   },
   povprecjeOdstotek: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 24,
     fontWeight: '800',
     letterSpacing: -0.4,
@@ -195,7 +195,7 @@ const stili = StyleSheet.create({
     borderColor: barve.obrobaSibka,
   },
   praznoBesedilo: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12.5,
     lineHeight: 19,
   },
@@ -211,7 +211,7 @@ const stili = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 9,
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -222,7 +222,7 @@ const stili = StyleSheet.create({
     fontWeight: '600',
   },
   nalogaStevilo: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 11.5,
     fontWeight: '700',
   },
@@ -239,7 +239,7 @@ const stili = StyleSheet.create({
   nalogaOdstotek: {
     width: 42,
     textAlign: 'right',
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 11,
     fontWeight: '700',
   },

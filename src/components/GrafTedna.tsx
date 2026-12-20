@@ -63,20 +63,20 @@ const stili = StyleSheet.create({
     alignItems: 'center',
   },
   odstotek: {
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 9.5,
     fontWeight: '600',
     marginBottom: 6,
   },
   odstotekDanes: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontWeight: '800',
   },
   steberOzadje: {
     width: 18,
     height: 92,
     borderRadius: zaobljenost.sm,
-    backgroundColor: barve.progaOzadje,
+    backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obrobaSibka,
     justifyContent: 'flex-end',
@@ -88,27 +88,27 @@ const stili = StyleSheet.create({
   steberPolnilo: {
     width: '100%',
     borderRadius: zaobljenost.sm,
-    backgroundColor: barve.progaPolniloMehko,
+    backgroundColor: barve.primarna,
   },
   steberPolniloDanes: {
-    backgroundColor: barve.zelena,
+    backgroundColor: barve.poudarek,
   },
   dan: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 11,
     fontWeight: '600',
     marginTop: 7,
   },
   danDanes: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontWeight: '800',
   },
   datum: {
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 9.5,
     marginTop: 1,
   },
   datumDanes: {
-    color: barve.zelenaSvetla,
+    color: barve.poudarek,
   },
 });

@@ -52,7 +52,7 @@ function sporociloRasti(stopnja: number): Sporocilo {
 const POJASNILA = [
   'Vsaka opravljena naloga doda en člen bambusa. Sedem nalog pomeni polno rast.',
   'Ko opraviš vseh 7 nalog v enem dnevu, se tvoje zaporedje podaljša za en dan.',
-  'Ob 3 zaporednih dneh se okoli bambusa prikažejo zlate iskrice, ob 7 dneh pa jih je še več.',
+  'Ob 3 zaporednih dneh se okoli bambusa prikažejo zelene iskrice, ob 7 dneh pa jih je še več.',
 ];
 
 // Zaslon Bambus: velika vektorska rastlina, ki raste z dnevnim napredkom.
@@ -77,13 +77,13 @@ export function BambusZaslon() {
             </Text>
           </View>
           {zaporedje > 0 ? (
-            <View style={stili.zlataOznaka}>
+            <View style={stili.poudarjenaOznaka}>
               <IkonaOgenj
                 velikost={13}
-                barva={barve.zlata}
+                barva={barve.poudarek}
                 debelina={2.2}
               />
-              <Text style={stili.zlataOznakaBesedilo}>
+              <Text style={stili.poudarjenaOznakaBesedilo}>
                 {zaporedje} {oblikaDni(zaporedje)} zapored
               </Text>
             </View>
@@ -91,12 +91,6 @@ export function BambusZaslon() {
         </View>
 
         <View style={stili.scena}>
-          <View pointerEvents="none" style={stili.krogPlast}>
-            <View style={stili.krogVelik} />
-          </View>
-          <View pointerEvents="none" style={stili.krogPlast}>
-            <View style={stili.krogMali} />
-          </View>
           <Bambus
             stopnja={stopnja}
             zaporedje={zaporedje}
@@ -116,7 +110,7 @@ export function BambusZaslon() {
       <View style={stili.dveKartici}>
         <View style={stili.malaKartica}>
           <View style={stili.malaIkonaZelena}>
-            <IkonaBambus velikost={18} barva={barve.zelena} />
+            <IkonaBambus velikost={18} barva={barve.poudarek} />
           </View>
           <Text style={stili.malaVrednost}>
             {stopnja} / {STEVILO_NALOG}
@@ -125,8 +119,8 @@ export function BambusZaslon() {
         </View>
 
         <View style={stili.malaKartica}>
-          <View style={stili.malaIkonaZlata}>
-            <IkonaOgenj velikost={18} barva={barve.zlata} />
+          <View style={stili.malaIkonaPoudarek}>
+            <IkonaOgenj velikost={18} barva={barve.poudarek} />
           </View>
           <Text style={stili.malaVrednost}>
             {zaporedje} {oblikaDni(zaporedje)}
@@ -137,7 +131,7 @@ export function BambusZaslon() {
 
       <View style={stili.sporociloKartica}>
         <View style={stili.sporociloGlava}>
-          <IkonaIskra velikost={15} barva={barve.zelena} />
+          <IkonaIskra velikost={15} barva={barve.poudarek} />
           <Text style={stili.sporociloNaslov}>{sporocilo.naslov}</Text>
         </View>
         <Text style={stili.sporociloOpis}>{sporocilo.opis}</Text>
@@ -179,7 +173,7 @@ const stili = StyleSheet.create({
     flexShrink: 1,
   },
   scenaNadnaslov: {
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 10.5,
     fontWeight: '800',
     letterSpacing: 1.4,
@@ -190,18 +184,18 @@ const stili = StyleSheet.create({
     fontSize: 17,
     fontWeight: '800',
   },
-  zlataOznaka: {
+  poudarjenaOznaka: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: barve.zlataProsojna,
+    backgroundColor: barve.povrsina,
     borderRadius: zaobljenost.polna,
     paddingHorizontal: 10,
     paddingVertical: 5,
     marginTop: 2,
   },
-  zlataOznakaBesedilo: {
-    color: barve.zlata,
+  poudarjenaOznakaBesedilo: {
+    color: barve.poudarek,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -210,30 +204,6 @@ const stili = StyleSheet.create({
     marginTop: 4,
     alignItems: 'center',
     justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  krogPlast: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  krogVelik: {
-    width: 268,
-    height: 268,
-    borderRadius: 134,
-    backgroundColor: barve.sijajZeleniSibek,
-    borderWidth: 1,
-    borderColor: barve.sijajZeleniRob,
-  },
-  krogMali: {
-    width: 190,
-    height: 190,
-    borderRadius: 95,
-    backgroundColor: barve.sijajZeleni,
   },
   napredekOkvir: {
     paddingHorizontal: 18,
@@ -246,12 +216,12 @@ const stili = StyleSheet.create({
     marginBottom: 8,
   },
   napredekOdstotek: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 16,
     fontWeight: '800',
   },
   napredekOznaka: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12,
   },
   dveKartici: {
@@ -271,16 +241,16 @@ const stili = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 10,
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10,
   },
-  malaIkonaZlata: {
+  malaIkonaPoudarek: {
     width: 34,
     height: 34,
     borderRadius: 10,
-    backgroundColor: barve.zlataProsojna,
+    backgroundColor: barve.povrsina,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10,
@@ -292,12 +262,12 @@ const stili = StyleSheet.create({
     letterSpacing: -0.3,
   },
   malaOznaka: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12,
     marginTop: 2,
   },
   sporociloKartica: {
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obrobaMocna,
     borderRadius: zaobljenost.lg,
@@ -312,12 +282,12 @@ const stili = StyleSheet.create({
   },
   sporociloNaslov: {
     flex: 1,
-    color: barve.zelenaSvetla,
+    color: barve.poudarek,
     fontSize: 15,
     fontWeight: '800',
   },
   sporociloOpis: {
-    color: barve.tekstMehak,
+    color: barve.tekstMehki,
     fontSize: 13,
     lineHeight: 20,
   },
@@ -344,7 +314,7 @@ const stili = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 11,
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obrobaMocna,
     alignItems: 'center',
@@ -352,13 +322,13 @@ const stili = StyleSheet.create({
     marginTop: 1,
   },
   korakStevilka: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 11,
     fontWeight: '800',
   },
   vrsticaBesedilo: {
     flex: 1,
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12.5,
     lineHeight: 19,
   },

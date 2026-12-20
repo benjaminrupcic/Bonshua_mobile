@@ -14,7 +14,7 @@ export function PozivKPrijavi({ naslov, opis, onPrijavi }: Props) {
   return (
     <View style={stili.kartica}>
       <View style={stili.ikonaOkvir}>
-        <IkonaKljucavnica velikost={26} barva={barve.zelena} />
+        <IkonaKljucavnica velikost={26} barva={barve.poudarek} />
       </View>
       <Text style={stili.naslov}>{naslov}</Text>
       <Text style={stili.opis}>{opis}</Text>
@@ -52,7 +52,7 @@ const stili = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 18,
-    backgroundColor: barve.zelenaProsojna,
+    backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obrobaMocna,
     alignItems: 'center',
@@ -66,7 +66,7 @@ const stili = StyleSheet.create({
     textAlign: 'center',
   },
   opis: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 13,
     lineHeight: 20,
     textAlign: 'center',
@@ -77,7 +77,7 @@ const stili = StyleSheet.create({
     minHeight: 46,
     paddingHorizontal: razmiki.xxl,
     borderRadius: zaobljenost.md,
-    backgroundColor: barve.zelena,
+    backgroundColor: barve.primarna,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -85,12 +85,12 @@ const stili = StyleSheet.create({
     opacity: 0.85,
   },
   gumbBesedilo: {
-    color: barve.zelenaTemna,
+    color: barve.tekstNaPrimarni,
     fontSize: 14.5,
     fontWeight: '800',
   },
   opomba: {
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 12,
     marginTop: 14,
     textAlign: 'center',

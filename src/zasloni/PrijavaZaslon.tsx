@@ -85,13 +85,13 @@ export function PrijavaZaslon() {
               value={ime}
               onChangeText={spremeniIme}
               placeholder="Vnesi svoje ime"
-              placeholderTextColor={barve.mutedTemna}
+              placeholderTextColor={barve.tekstTemen}
               maxLength={24}
               autoCapitalize="words"
               autoCorrect={false}
               returnKeyType="done"
               onSubmitEditing={poslji}
-              selectionColor={barve.zelena}
+              selectionColor={barve.poudarek}
               accessibilityLabel="Tvoje ime"
             />
             {napaka !== '' ? (
@@ -110,13 +110,13 @@ export function PrijavaZaslon() {
               accessibilityLabel="Začni svojo rutino"
             >
               {shranjevanje ? (
-                <ActivityIndicator color={barve.zelenaTemna} />
+                <ActivityIndicator color={barve.tekstNaPrimarni} />
               ) : (
                 <>
                   <Text style={stili.gumbBesedilo}>Začni svojo rutino</Text>
                   <IkonaStrelec
                     velikost={18}
-                    barva={barve.zelenaTemna}
+                    barva={barve.tekstNaPrimarni}
                     debelina={2.4}
                   />
                 </>
@@ -125,7 +125,7 @@ export function PrijavaZaslon() {
           </View>
 
           <View style={stili.opomba}>
-            <IkonaKljucavnica velikost={14} barva={barve.mutedTemna} />
+            <IkonaKljucavnica velikost={14} barva={barve.tekstTemen} />
             <Text style={stili.opombaBesedilo}>
               Podatki se shranijo samo na tej napravi.
             </Text>
@@ -162,7 +162,7 @@ const stili = StyleSheet.create({
     marginTop: 16,
   },
   slogan: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 14,
     marginTop: 8,
   },
@@ -179,14 +179,14 @@ const stili = StyleSheet.create({
     fontWeight: '800',
   },
   opis: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 13.5,
     lineHeight: 20,
     marginTop: 6,
     marginBottom: 20,
   },
   oznaka: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontSize: 10.5,
     fontWeight: '800',
     letterSpacing: 1.4,
@@ -204,10 +204,10 @@ const stili = StyleSheet.create({
     fontWeight: '600',
   },
   vnosNapaka: {
-    borderColor: barve.nevarnost,
+    borderColor: barve.opozorilo,
   },
   napaka: {
-    color: barve.nevarnostSvetla,
+    color: barve.opozorilo,
     fontSize: 12.5,
     marginTop: 8,
   },
@@ -215,7 +215,7 @@ const stili = StyleSheet.create({
     marginTop: 18,
     minHeight: 52,
     borderRadius: zaobljenost.md,
-    backgroundColor: barve.zelena,
+    backgroundColor: barve.primarna,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -228,7 +228,7 @@ const stili = StyleSheet.create({
     opacity: 0.7,
   },
   gumbBesedilo: {
-    color: barve.zelenaTemna,
+    color: barve.tekstNaPrimarni,
     fontSize: 15.5,
     fontWeight: '800',
     letterSpacing: 0.2,
@@ -241,7 +241,7 @@ const stili = StyleSheet.create({
     marginTop: 18,
   },
   opombaBesedilo: {
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 12,
   },
 });

@@ -63,12 +63,12 @@ const stili = StyleSheet.create({
     letterSpacing: -0.4,
   },
   enota: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12,
     fontWeight: '600',
   },
   oznaka: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 12,
     lineHeight: 16,
     marginTop: 3,

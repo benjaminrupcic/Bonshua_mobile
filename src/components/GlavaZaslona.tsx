@@ -35,7 +35,7 @@ const stili = StyleSheet.create({
     letterSpacing: -0.3,
   },
   podnaslov: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 13.5,
     lineHeight: 20,
     marginTop: 5,

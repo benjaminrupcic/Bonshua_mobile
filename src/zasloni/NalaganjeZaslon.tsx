@@ -6,7 +6,7 @@ import { barve } from '../teme';
 export function NalaganjeZaslon() {
   return (
     <View style={stili.varen}>
-      <ActivityIndicator size="large" color={barve.zelena} />
+      <ActivityIndicator size="large" color={barve.poudarek} />
       <Text style={stili.besedilo}>Nalagam tvoj dan ...</Text>
     </View>
   );
@@ -21,7 +21,7 @@ const stili = StyleSheet.create({
     gap: 14,
   },
   besedilo: {
-    color: barve.muted,
+    color: barve.tekstMehki,
     fontSize: 14,
     fontWeight: '600',
   },

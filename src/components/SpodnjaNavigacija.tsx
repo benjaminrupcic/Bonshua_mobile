@@ -52,7 +52,7 @@ export function SpodnjaNavigacija({ izbran, onIzberi }: Props) {
       <View style={stili.vrstica}>
         {ZAVIHKI.map((zavihek) => {
           const aktiven = zavihek.id === izbran;
-          const barva = aktiven ? barve.zelena : barve.mutedTemna;
+          const barva = aktiven ? barve.poudarek : barve.tekstTemen;
 
           return (
             <Pressable
@@ -114,16 +114,16 @@ const stili = StyleSheet.create({
     justifyContent: 'center',
   },
   ikonaOkvirAktiven: {
-    backgroundColor: barve.zelenaProsojnaMocna,
+    backgroundColor: barve.povrsina,
   },
   napis: {
-    color: barve.mutedTemna,
+    color: barve.tekstTemen,
     fontSize: 9.5,
     fontWeight: '600',
     marginTop: 3,
   },
   napisAktiven: {
-    color: barve.zelena,
+    color: barve.poudarek,
     fontWeight: '800',
   },
 });
