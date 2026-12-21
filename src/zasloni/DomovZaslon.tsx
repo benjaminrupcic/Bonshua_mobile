@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useBonshua } from '../kontekst/BonshuaKontekst';
+import { useTemaStile } from '../kontekst/TemaKontekst';
 import { Zaslon } from '../components/Zaslon';
 import { NalogaKartica } from '../components/NalogaKartica';
 import { VrsticaNapredka } from '../components/VrsticaNapredka';
@@ -12,12 +13,19 @@ import {
   pozdravGledeNaUro,
   zacetnica,
 } from '../podatki/besedila';
-import { IkonaBambus, IkonaIskra, IkonaKoledar, IkonaOgenj } from '../components/Ikone';
+import {
+  IkonaBambus,
+  IkonaIskra,
+  IkonaKoledar,
+  IkonaOgenj,
+} from '../components/Ikone';
 import { Logotip } from '../components/Logotip';
-import { barve, razmiki, zaobljenost } from '../teme';
+import type { BarveTeme } from '../teme';
+import { razmiki, zaobljenost } from '../teme';
 
 // Domači zaslon: pozdrav, dnevni napredek, misel dneva in 7 aktivnosti.
 export function DomovZaslon() {
+  const { barve, stili } = useTemaStile(ustvariStile);
   const {
     uporabnik,
     danes,
@@ -82,7 +90,7 @@ export function DomovZaslon() {
             <View style={stili.poudarjenaOznaka}>
               <IkonaOgenj
                 velikost={12}
-                barva={barve.poudarek}
+                barva={barve.poudarekTekst}
                 debelina={2.2}
               />
               <Text style={stili.poudarjenaOznakaBesedilo}>
@@ -96,7 +104,7 @@ export function DomovZaslon() {
       {/* Misel dneva */}
       <View style={stili.miselKartica}>
         <View style={stili.miselGlava}>
-          <IkonaIskra velikost={13} barva={barve.poudarek} />
+          <IkonaIskra velikost={13} barva={barve.poudarekTekst} />
           <Text style={stili.miselOznaka}>MISEL DNEVA</Text>
         </View>
         <Text style={stili.miselBesedilo}>„{misel}“</Text>
@@ -130,7 +138,7 @@ export function DomovZaslon() {
 
       {vseOpravljeno ? (
         <View style={stili.zakljucek}>
-          <IkonaBambus velikost={18} barva={barve.poudarek} />
+          <IkonaBambus velikost={18} barva={barve.poudarekTekst} />
           <Text style={stili.zakljucekBesedilo}>
             Odlično jutro! Vseh 7 nalog je opravljenih.
           </Text>
@@ -140,195 +148,197 @@ export function DomovZaslon() {
   );
 }
 
-const stili = StyleSheet.create({
-  vrh: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    marginBottom: 8,
-  },
-  vrhBesedilo: {
-    flex: 1,
-    paddingRight: razmiki.md,
-  },
-  znamka: {
-    marginBottom: 10,
-    alignSelf: 'flex-start',
-  },
-  pozdrav: {
-    color: barve.tekstMehki,
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  ime: {
-    color: barve.tekst,
-    fontSize: 26,
-    fontWeight: '800',
-    letterSpacing: -0.4,
-    marginTop: 1,
-  },
-  avatar: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: barve.povrsina,
-    borderWidth: 1.5,
-    borderColor: barve.obrobaMocna,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarBesedilo: {
-    color: barve.poudarek,
-    fontSize: 19,
-    fontWeight: '800',
-  },
-  datumVrstica: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 7,
-    marginBottom: 20,
-  },
-  datum: {
-    color: barve.tekstMehki,
-    fontSize: 12.5,
-  },
-  napredekKartica: {
-    backgroundColor: barve.kartica,
-    borderWidth: 1,
-    borderColor: barve.obroba,
-    borderRadius: zaobljenost.lg,
-    padding: razmiki.lg + 2,
-    marginBottom: 14,
-  },
-  napredekVrh: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 14,
-  },
-  napredekBesedilo: {
-    flex: 1,
-    paddingRight: razmiki.md,
-  },
-  napredekNaslov: {
-    color: barve.tekst,
-    fontSize: 15.5,
-    fontWeight: '700',
-  },
-  napredekOpis: {
-    color: barve.tekstMehki,
-    fontSize: 12.5,
-    marginTop: 3,
-  },
-  odstotek: {
-    color: barve.poudarek,
-    fontSize: 29,
-    fontWeight: '800',
-    letterSpacing: -0.6,
-  },
-  napredekNoga: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 10,
-    marginTop: razmiki.md,
-  },
-  napredekNogaBesedilo: {
-    flex: 1,
-    color: barve.tekstMehki,
-    fontSize: 12.5,
-    lineHeight: 17,
-  },
-  poudarjenaOznaka: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: barve.povrsina,
-    borderRadius: zaobljenost.polna,
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-  },
-  poudarjenaOznakaBesedilo: {
-    color: barve.poudarek,
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  miselKartica: {
-    backgroundColor: barve.kartica,
-    borderWidth: 1,
-    borderColor: barve.obroba,
-    borderLeftWidth: 3,
-    borderLeftColor: barve.primarna,
-    borderRadius: zaobljenost.lg,
-    padding: razmiki.lg,
-    marginBottom: 24,
-  },
-  miselGlava: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    marginBottom: 8,
-  },
-  miselOznaka: {
-    color: barve.poudarek,
-    fontSize: 10.5,
-    fontWeight: '800',
-    letterSpacing: 1.4,
-  },
-  miselBesedilo: {
-    color: barve.tekstMehki,
-    fontSize: 14,
-    lineHeight: 22,
-    fontStyle: 'italic',
-  },
-  razdelekGlava: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: razmiki.md,
-  },
-  razdelekNaslov: {
-    color: barve.tekst,
-    fontSize: 18,
-    fontWeight: '800',
-    letterSpacing: -0.2,
-  },
-  stevec: {
-    backgroundColor: barve.povrsina,
-    borderWidth: 1,
-    borderColor: barve.obroba,
-    borderRadius: zaobljenost.polna,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-  },
-  stevecPoln: {
-    backgroundColor: barve.primarna,
-    borderColor: barve.primarna,
-  },
-  stevecBesedilo: {
-    color: barve.tekstMehki,
-    fontSize: 11.5,
-    fontWeight: '700',
-  },
-  stevecBesediloPoln: {
-    color: barve.tekstNaPrimarni,
-  },
-  zakljucek: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: barve.povrsina,
-    borderWidth: 1,
-    borderColor: barve.obrobaMocna,
-    borderRadius: zaobljenost.md,
-    padding: razmiki.md,
-    marginTop: 6,
-  },
-  zakljucekBesedilo: {
-    flex: 1,
-    color: barve.poudarek,
-    fontSize: 12.5,
-    fontWeight: '600',
-    lineHeight: 18,
-  },
-});
+function ustvariStile(barve: BarveTeme) {
+  return StyleSheet.create({
+    vrh: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      justifyContent: 'space-between',
+      marginBottom: 8,
+    },
+    vrhBesedilo: {
+      flex: 1,
+      paddingRight: razmiki.md,
+    },
+    znamka: {
+      marginBottom: 10,
+      alignSelf: 'flex-start',
+    },
+    pozdrav: {
+      color: barve.tekstMehki,
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    ime: {
+      color: barve.tekst,
+      fontSize: 26,
+      fontWeight: '800',
+      letterSpacing: -0.4,
+      marginTop: 1,
+    },
+    avatar: {
+      width: 46,
+      height: 46,
+      borderRadius: 23,
+      backgroundColor: barve.povrsina,
+      borderWidth: 1.5,
+      borderColor: barve.obrobaMocna,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    avatarBesedilo: {
+      color: barve.poudarekTekst,
+      fontSize: 19,
+      fontWeight: '800',
+    },
+    datumVrstica: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 7,
+      marginBottom: 20,
+    },
+    datum: {
+      color: barve.tekstMehki,
+      fontSize: 12.5,
+    },
+    napredekKartica: {
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: zaobljenost.lg,
+      padding: razmiki.lg + 2,
+      marginBottom: 14,
+    },
+    napredekVrh: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginBottom: 14,
+    },
+    napredekBesedilo: {
+      flex: 1,
+      paddingRight: razmiki.md,
+    },
+    napredekNaslov: {
+      color: barve.tekst,
+      fontSize: 15.5,
+      fontWeight: '700',
+    },
+    napredekOpis: {
+      color: barve.tekstMehki,
+      fontSize: 12.5,
+      marginTop: 3,
+    },
+    odstotek: {
+      color: barve.poudarekTekst,
+      fontSize: 29,
+      fontWeight: '800',
+      letterSpacing: -0.6,
+    },
+    napredekNoga: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 10,
+      marginTop: razmiki.md,
+    },
+    napredekNogaBesedilo: {
+      flex: 1,
+      color: barve.tekstMehki,
+      fontSize: 12.5,
+      lineHeight: 17,
+    },
+    poudarjenaOznaka: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      backgroundColor: barve.povrsina,
+      borderRadius: zaobljenost.polna,
+      paddingHorizontal: 9,
+      paddingVertical: 4,
+    },
+    poudarjenaOznakaBesedilo: {
+      color: barve.poudarekTekst,
+      fontSize: 11,
+      fontWeight: '800',
+    },
+    miselKartica: {
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderLeftWidth: 3,
+      borderLeftColor: barve.primarna,
+      borderRadius: zaobljenost.lg,
+      padding: razmiki.lg,
+      marginBottom: 24,
+    },
+    miselGlava: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      marginBottom: 8,
+    },
+    miselOznaka: {
+      color: barve.poudarekTekst,
+      fontSize: 10.5,
+      fontWeight: '800',
+      letterSpacing: 1.4,
+    },
+    miselBesedilo: {
+      color: barve.tekstMehki,
+      fontSize: 14,
+      lineHeight: 22,
+      fontStyle: 'italic',
+    },
+    razdelekGlava: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginBottom: razmiki.md,
+    },
+    razdelekNaslov: {
+      color: barve.tekst,
+      fontSize: 18,
+      fontWeight: '800',
+      letterSpacing: -0.2,
+    },
+    stevec: {
+      backgroundColor: barve.povrsina,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: zaobljenost.polna,
+      paddingHorizontal: 10,
+      paddingVertical: 4,
+    },
+    stevecPoln: {
+      backgroundColor: barve.primarna,
+      borderColor: barve.primarna,
+    },
+    stevecBesedilo: {
+      color: barve.tekstMehki,
+      fontSize: 11.5,
+      fontWeight: '700',
+    },
+    stevecBesediloPoln: {
+      color: barve.tekstNaPrimarni,
+    },
+    zakljucek: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      backgroundColor: barve.povrsina,
+      borderWidth: 1,
+      borderColor: barve.obrobaMocna,
+      borderRadius: zaobljenost.md,
+      padding: razmiki.md,
+      marginTop: 6,
+    },
+    zakljucekBesedilo: {
+      flex: 1,
+      color: barve.poudarekTekst,
+      fontSize: 12.5,
+      fontWeight: '600',
+      lineHeight: 18,
+    },
+  });
+}

@@ -2,7 +2,8 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Zavihek } from '../vrste';
-import { barve } from '../teme';
+import type { BarveTeme } from '../teme';
+import { useTemaStile } from '../kontekst/TemaKontekst';
 import {
   IkonaBambus,
   IkonaDomov,
@@ -47,12 +48,16 @@ function ikonaZavihka(id: Zavihek, barva: string) {
 
 // Spodnja navigacija s šestimi zavihki.
 export function SpodnjaNavigacija({ izbran, onIzberi }: Props) {
+  const { barve, stili } = useTemaStile(ustvariStile);
+
   return (
     <SafeAreaView edges={['bottom', 'left', 'right']} style={stili.varen}>
       <View style={stili.vrstica}>
         {ZAVIHKI.map((zavihek) => {
           const aktiven = zavihek.id === izbran;
-          const barva = aktiven ? barve.poudarek : barve.tekstTemen;
+          const barvaIkone = aktiven
+            ? barve.poudarekTekst
+            : barve.tekstTemen;
 
           return (
             <Pressable
@@ -72,7 +77,7 @@ export function SpodnjaNavigacija({ izbran, onIzberi }: Props) {
                   aktiven && stili.ikonaOkvirAktiven,
                 ]}
               >
-                {ikonaZavihka(zavihek.id, barva)}
+                {ikonaZavihka(zavihek.id, barvaIkone)}
               </View>
               <Text style={[stili.napis, aktiven && stili.napisAktiven]}>
                 {zavihek.naziv}
@@ -85,45 +90,47 @@ export function SpodnjaNavigacija({ izbran, onIzberi }: Props) {
   );
 }
 
-const stili = StyleSheet.create({
-  varen: {
-    backgroundColor: barve.ozadjeGloboko,
-    borderTopWidth: 1,
-    borderTopColor: barve.obroba,
-  },
-  vrstica: {
-    flexDirection: 'row',
-    paddingHorizontal: 4,
-    paddingTop: 7,
-    paddingBottom: 5,
-  },
-  zavihek: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 2,
-  },
-  pritisnjen: {
-    opacity: 0.7,
-  },
-  ikonaOkvir: {
-    width: 42,
-    height: 28,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  ikonaOkvirAktiven: {
-    backgroundColor: barve.povrsina,
-  },
-  napis: {
-    color: barve.tekstTemen,
-    fontSize: 9.5,
-    fontWeight: '600',
-    marginTop: 3,
-  },
-  napisAktiven: {
-    color: barve.poudarek,
-    fontWeight: '800',
-  },
-});
+function ustvariStile(barve: BarveTeme) {
+  return StyleSheet.create({
+    varen: {
+      backgroundColor: barve.ozadjeGloboko,
+      borderTopWidth: 1,
+      borderTopColor: barve.obroba,
+    },
+    vrstica: {
+      flexDirection: 'row',
+      paddingHorizontal: 4,
+      paddingTop: 7,
+      paddingBottom: 5,
+    },
+    zavihek: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 2,
+    },
+    pritisnjen: {
+      opacity: 0.7,
+    },
+    ikonaOkvir: {
+      width: 42,
+      height: 28,
+      borderRadius: 14,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    ikonaOkvirAktiven: {
+      backgroundColor: barve.povrsina,
+    },
+    napis: {
+      color: barve.tekstTemen,
+      fontSize: 9.5,
+      fontWeight: '600',
+      marginTop: 3,
+    },
+    napisAktiven: {
+      color: barve.poudarek,
+      fontWeight: '800',
+    },
+  });
+}

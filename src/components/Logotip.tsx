@@ -8,7 +8,9 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg';
-import { barve, barveBambusa } from '../teme';
+import type { BarveTeme } from '../teme';
+import { barveBambusa } from '../teme';
+import { useTema, useTemaStile } from '../kontekst/TemaKontekst';
 
 type ZnakProps = {
   velikost?: number;
@@ -17,6 +19,8 @@ type ZnakProps = {
 // Čist vektorski znak Bonshua: tri bambusova stebla, ki rastejo v korakih,
 // z listi in iskrico – po vzoru spletnega logotipa.
 export function LogotipZnak({ velikost = 44 }: ZnakProps) {
+  const { barve } = useTema();
+
   return (
     <Svg
       width={velikost}
@@ -32,7 +36,7 @@ export function LogotipZnak({ velikost = 44 }: ZnakProps) {
         </LinearGradient>
       </Defs>
 
-      {/* Zaobljen temen okvir znaka */}
+      {/* Zaobljen okvir znaka v barvah aktivne teme */}
       <Rect
         x="2"
         y="2"
@@ -84,7 +88,7 @@ export function LogotipZnak({ velikost = 44 }: ZnakProps) {
       />
 
       {/* Iskrica ob vrhu */}
-      <Circle cx="52.5" cy="9.6" r="1.7" fill={barve.poudarek} />
+      <Circle cx="52.5" cy="9.6" r="1.7" fill={barve.poudarekTekst} />
     </Svg>
   );
 }
@@ -96,6 +100,8 @@ type LogotipProps = {
 
 // Vodoravni logotip za glavo zaslonov (znak + ime BONSHUA).
 export function Logotip({ velikost = 30, podnaslov }: LogotipProps) {
+  const { stili } = useTemaStile(ustvariStile);
+
   return (
     <View style={stili.vrstica} accessibilityRole="header">
       <LogotipZnak velikost={velikost} />
@@ -111,24 +117,26 @@ export function Logotip({ velikost = 30, podnaslov }: LogotipProps) {
   );
 }
 
-const stili = StyleSheet.create({
-  vrstica: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 9,
-  },
-  besedilo: {
-    justifyContent: 'center',
-  },
-  ime: {
-    color: barve.tekst,
-    fontWeight: '800',
-    letterSpacing: 2.4,
-    lineHeight: 20,
-  },
-  podnaslov: {
-    color: barve.tekstMehki,
-    fontSize: 10.5,
-    marginTop: 1,
-  },
-});
+function ustvariStile(barve: BarveTeme) {
+  return StyleSheet.create({
+    vrstica: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 9,
+    },
+    besedilo: {
+      justifyContent: 'center',
+    },
+    ime: {
+      color: barve.tekst,
+      fontWeight: '800',
+      letterSpacing: 2.4,
+      lineHeight: 20,
+    },
+    podnaslov: {
+      color: barve.tekstMehki,
+      fontSize: 10.5,
+      marginTop: 1,
+    },
+  });
+}

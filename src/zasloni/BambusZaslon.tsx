@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useBonshua } from '../kontekst/BonshuaKontekst';
+import { useTemaStile } from '../kontekst/TemaKontekst';
 import { Zaslon } from '../components/Zaslon';
 import { GlavaZaslona } from '../components/GlavaZaslona';
 import { Bambus } from '../components/Bambus';
@@ -12,7 +13,8 @@ import {
 } from '../components/Ikone';
 import { STEVILO_NALOG } from '../podatki/naloge';
 import { oblikaClenov, oblikaDni, oblikaNalog } from '../podatki/besedila';
-import { barve, razmiki, zaobljenost } from '../teme';
+import type { BarveTeme } from '../teme';
+import { razmiki, zaobljenost } from '../teme';
 
 type Sporocilo = {
   naslov: string;
@@ -57,6 +59,7 @@ const POJASNILA = [
 
 // Zaslon Bambus: velika vektorska rastlina, ki raste z dnevnim napredkom.
 export function BambusZaslon() {
+  const { barve, stili } = useTemaStile(ustvariStile);
   const { opravljenihDanes, odstotekDanes, zaporedje } = useBonshua();
   const stopnja = opravljenihDanes;
   const sporocilo = sporociloRasti(stopnja);
@@ -80,7 +83,7 @@ export function BambusZaslon() {
             <View style={stili.poudarjenaOznaka}>
               <IkonaOgenj
                 velikost={13}
-                barva={barve.poudarek}
+                barva={barve.poudarekTekst}
                 debelina={2.2}
               />
               <Text style={stili.poudarjenaOznakaBesedilo}>
@@ -110,7 +113,7 @@ export function BambusZaslon() {
       <View style={stili.dveKartici}>
         <View style={stili.malaKartica}>
           <View style={stili.malaIkonaZelena}>
-            <IkonaBambus velikost={18} barva={barve.poudarek} />
+            <IkonaBambus velikost={18} barva={barve.poudarekTekst} />
           </View>
           <Text style={stili.malaVrednost}>
             {stopnja} / {STEVILO_NALOG}
@@ -120,7 +123,7 @@ export function BambusZaslon() {
 
         <View style={stili.malaKartica}>
           <View style={stili.malaIkonaPoudarek}>
-            <IkonaOgenj velikost={18} barva={barve.poudarek} />
+            <IkonaOgenj velikost={18} barva={barve.poudarekTekst} />
           </View>
           <Text style={stili.malaVrednost}>
             {zaporedje} {oblikaDni(zaporedje)}
@@ -131,7 +134,7 @@ export function BambusZaslon() {
 
       <View style={stili.sporociloKartica}>
         <View style={stili.sporociloGlava}>
-          <IkonaIskra velikost={15} barva={barve.poudarek} />
+          <IkonaIskra velikost={15} barva={barve.poudarekTekst} />
           <Text style={stili.sporociloNaslov}>{sporocilo.naslov}</Text>
         </View>
         <Text style={stili.sporociloOpis}>{sporocilo.opis}</Text>
@@ -152,184 +155,186 @@ export function BambusZaslon() {
   );
 }
 
-const stili = StyleSheet.create({
-  scenaKartica: {
-    backgroundColor: barve.kartica,
-    borderWidth: 1,
-    borderColor: barve.obroba,
-    borderRadius: 20,
-    paddingTop: razmiki.lg,
-    paddingBottom: 18,
-    marginBottom: 14,
-  },
-  scenaGlava: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: 10,
-    paddingHorizontal: 18,
-  },
-  scenaBesedilo: {
-    flexShrink: 1,
-  },
-  scenaNadnaslov: {
-    color: barve.tekstTemen,
-    fontSize: 10.5,
-    fontWeight: '800',
-    letterSpacing: 1.4,
-    marginBottom: 4,
-  },
-  scenaStopnja: {
-    color: barve.tekst,
-    fontSize: 17,
-    fontWeight: '800',
-  },
-  poudarjenaOznaka: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: barve.povrsina,
-    borderRadius: zaobljenost.polna,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    marginTop: 2,
-  },
-  poudarjenaOznakaBesedilo: {
-    color: barve.poudarek,
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  scena: {
-    height: 300,
-    marginTop: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  napredekOkvir: {
-    paddingHorizontal: 18,
-    marginTop: 6,
-  },
-  napredekVrstica: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: 6,
-    marginBottom: 8,
-  },
-  napredekOdstotek: {
-    color: barve.poudarek,
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  napredekOznaka: {
-    color: barve.tekstMehki,
-    fontSize: 12,
-  },
-  dveKartici: {
-    flexDirection: 'row',
-    gap: 12,
-    marginBottom: 14,
-  },
-  malaKartica: {
-    flex: 1,
-    backgroundColor: barve.kartica,
-    borderWidth: 1,
-    borderColor: barve.obroba,
-    borderRadius: zaobljenost.lg,
-    padding: razmiki.lg,
-  },
-  malaIkonaZelena: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    backgroundColor: barve.povrsina,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 10,
-  },
-  malaIkonaPoudarek: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    backgroundColor: barve.povrsina,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 10,
-  },
-  malaVrednost: {
-    color: barve.tekst,
-    fontSize: 20,
-    fontWeight: '800',
-    letterSpacing: -0.3,
-  },
-  malaOznaka: {
-    color: barve.tekstMehki,
-    fontSize: 12,
-    marginTop: 2,
-  },
-  sporociloKartica: {
-    backgroundColor: barve.povrsina,
-    borderWidth: 1,
-    borderColor: barve.obrobaMocna,
-    borderRadius: zaobljenost.lg,
-    padding: razmiki.lg,
-    marginBottom: 14,
-  },
-  sporociloGlava: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginBottom: 6,
-  },
-  sporociloNaslov: {
-    flex: 1,
-    color: barve.poudarek,
-    fontSize: 15,
-    fontWeight: '800',
-  },
-  sporociloOpis: {
-    color: barve.tekstMehki,
-    fontSize: 13,
-    lineHeight: 20,
-  },
-  pojasniloKartica: {
-    backgroundColor: barve.kartica,
-    borderWidth: 1,
-    borderColor: barve.obroba,
-    borderRadius: zaobljenost.lg,
-    padding: 18,
-  },
-  pojasniloNaslov: {
-    color: barve.tekst,
-    fontSize: 15.5,
-    fontWeight: '800',
-    marginBottom: 14,
-  },
-  vrstica: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 10,
-    marginBottom: 12,
-  },
-  korakKrog: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    backgroundColor: barve.povrsina,
-    borderWidth: 1,
-    borderColor: barve.obrobaMocna,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 1,
-  },
-  korakStevilka: {
-    color: barve.poudarek,
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  vrsticaBesedilo: {
-    flex: 1,
-    color: barve.tekstMehki,
-    fontSize: 12.5,
-    lineHeight: 19,
-  },
-});
+function ustvariStile(barve: BarveTeme) {
+  return StyleSheet.create({
+    scenaKartica: {
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: 20,
+      paddingTop: razmiki.lg,
+      paddingBottom: 18,
+      marginBottom: 14,
+    },
+    scenaGlava: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      justifyContent: 'space-between',
+      gap: 10,
+      paddingHorizontal: 18,
+    },
+    scenaBesedilo: {
+      flexShrink: 1,
+    },
+    scenaNadnaslov: {
+      color: barve.tekstTemen,
+      fontSize: 10.5,
+      fontWeight: '800',
+      letterSpacing: 1.4,
+      marginBottom: 4,
+    },
+    scenaStopnja: {
+      color: barve.tekst,
+      fontSize: 17,
+      fontWeight: '800',
+    },
+    poudarjenaOznaka: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      backgroundColor: barve.povrsina,
+      borderRadius: zaobljenost.polna,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+      marginTop: 2,
+    },
+    poudarjenaOznakaBesedilo: {
+      color: barve.poudarekTekst,
+      fontSize: 11,
+      fontWeight: '800',
+    },
+    scena: {
+      height: 300,
+      marginTop: 4,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    napredekOkvir: {
+      paddingHorizontal: 18,
+      marginTop: 6,
+    },
+    napredekVrstica: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      gap: 6,
+      marginBottom: 8,
+    },
+    napredekOdstotek: {
+      color: barve.poudarekTekst,
+      fontSize: 16,
+      fontWeight: '800',
+    },
+    napredekOznaka: {
+      color: barve.tekstMehki,
+      fontSize: 12,
+    },
+    dveKartici: {
+      flexDirection: 'row',
+      gap: 12,
+      marginBottom: 14,
+    },
+    malaKartica: {
+      flex: 1,
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: zaobljenost.lg,
+      padding: razmiki.lg,
+    },
+    malaIkonaZelena: {
+      width: 34,
+      height: 34,
+      borderRadius: 10,
+      backgroundColor: barve.povrsina,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: 10,
+    },
+    malaIkonaPoudarek: {
+      width: 34,
+      height: 34,
+      borderRadius: 10,
+      backgroundColor: barve.povrsina,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: 10,
+    },
+    malaVrednost: {
+      color: barve.tekst,
+      fontSize: 20,
+      fontWeight: '800',
+      letterSpacing: -0.3,
+    },
+    malaOznaka: {
+      color: barve.tekstMehki,
+      fontSize: 12,
+      marginTop: 2,
+    },
+    sporociloKartica: {
+      backgroundColor: barve.povrsina,
+      borderWidth: 1,
+      borderColor: barve.obrobaMocna,
+      borderRadius: zaobljenost.lg,
+      padding: razmiki.lg,
+      marginBottom: 14,
+    },
+    sporociloGlava: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      marginBottom: 6,
+    },
+    sporociloNaslov: {
+      flex: 1,
+      color: barve.poudarekTekst,
+      fontSize: 15,
+      fontWeight: '800',
+    },
+    sporociloOpis: {
+      color: barve.tekstMehki,
+      fontSize: 13,
+      lineHeight: 20,
+    },
+    pojasniloKartica: {
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: zaobljenost.lg,
+      padding: 18,
+    },
+    pojasniloNaslov: {
+      color: barve.tekst,
+      fontSize: 15.5,
+      fontWeight: '800',
+      marginBottom: 14,
+    },
+    vrstica: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: 10,
+      marginBottom: 12,
+    },
+    korakKrog: {
+      width: 22,
+      height: 22,
+      borderRadius: 11,
+      backgroundColor: barve.povrsina,
+      borderWidth: 1,
+      borderColor: barve.obrobaMocna,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginTop: 1,
+    },
+    korakStevilka: {
+      color: barve.poudarekTekst,
+      fontSize: 11,
+      fontWeight: '800',
+    },
+    vrsticaBesedilo: {
+      flex: 1,
+      color: barve.tekstMehki,
+      fontSize: 12.5,
+      lineHeight: 19,
+    },
+  });
+}

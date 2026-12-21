@@ -1,7 +1,7 @@
 import React, { type ReactNode } from 'react';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 import type { VrstaIkoneNaloge } from '../vrste';
-import { barve } from '../teme';
+import { useTema } from '../kontekst/TemaKontekst';
 
 export type LastnostiIkone = {
   velikost?: number;
@@ -17,14 +17,16 @@ type OkvirProps = LastnostiIkone & {
 function Okvir({
   children,
   velikost = 22,
-  barva = barve.tekst,
+  barva,
   debelina = 2,
 }: OkvirProps) {
+  const { barve } = useTema();
+
   return (
     <Svg width={velikost} height={velikost} viewBox="0 0 24 24" fill="none">
       <G
         fill="none"
-        stroke={barva}
+        stroke={barva ?? barve.tekst}
         strokeWidth={debelina}
         strokeLinecap="round"
         strokeLinejoin="round"

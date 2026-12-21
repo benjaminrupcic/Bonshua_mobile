@@ -1,9 +1,11 @@
 import React from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useBonshua } from '../kontekst/BonshuaKontekst';
+import { useTema, useTemaStile } from '../kontekst/TemaKontekst';
 import { Zaslon } from '../components/Zaslon';
 import { GlavaZaslona } from '../components/GlavaZaslona';
 import {
+  IkonaKljukica,
   IkonaKljucavnica,
   IkonaOdjava,
   IkonaOgenj,
@@ -13,10 +15,13 @@ import { Logotip } from '../components/Logotip';
 import { datumIzIso } from '../podatki/datum';
 import { oblikaDni, zacetnica } from '../podatki/besedila';
 import { STEVILO_NALOG } from '../podatki/naloge';
-import { barve, razmiki, zaobljenost } from '../teme';
+import type { BarveTeme } from '../teme';
+import { SEZNAM_TEM, razmiki, zaobljenost } from '../teme';
 
-// Zaslon Profil: podatki uporabnika, ponastavitev dneva in odjava.
+// Zaslon Profil: podatki uporabnika, izbira teme, ponastavitev dneva in odjava.
 export function ProfilZaslon() {
+  const { idTeme, nastaviTemo } = useTema();
+  const { barve, stili } = useTemaStile(ustvariStile);
   const {
     uporabnik,
     opravljenihDanes,
@@ -95,7 +100,7 @@ export function ProfilZaslon() {
           <View style={stili.pregledLocilo} />
           <View style={stili.pregledElement}>
             <View style={stili.pregledZaporedjeVrstica}>
-              <IkonaOgenj velikost={16} barva={barve.poudarek} />
+              <IkonaOgenj velikost={16} barva={barve.poudarekTekst} />
               <Text style={stili.pregledVrednost}>{zaporedje}</Text>
             </View>
             <Text style={stili.pregledOznaka}>
@@ -103,6 +108,84 @@ export function ProfilZaslon() {
             </Text>
           </View>
         </View>
+      </View>
+
+      <Text style={stili.razdelekNaslovTema}>Tema aplikacije</Text>
+      <View style={stili.temeKartica}>
+        {SEZNAM_TEM.map((moznost, indeks) => {
+          const aktiven = moznost.id === idTeme;
+
+          return (
+            <React.Fragment key={moznost.id}>
+              {indeks > 0 ? <View style={stili.loclino} /> : null}
+              <Pressable
+                onPress={() => nastaviTemo(moznost.id)}
+                style={({ pressed }) => [
+                  stili.temaMoznost,
+                  aktiven && stili.temaMoznostAktivna,
+                  pressed && stili.pritisnjeno,
+                ]}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: aktiven }}
+                accessibilityLabel={`Tema ${moznost.naziv}`}
+                accessibilityHint={moznost.opis}
+              >
+                <View
+                  style={[
+                    stili.temaPredogled,
+                    {
+                      backgroundColor: moznost.barve.ozadje,
+                      borderColor: moznost.barve.obroba,
+                    },
+                  ]}
+                >
+                  <View
+                    style={[
+                      stili.temaPredogledKartica,
+                      {
+                        backgroundColor: moznost.barve.kartica,
+                        borderColor: moznost.barve.obroba,
+                      },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        stili.temaPredogledPika,
+                        { backgroundColor: moznost.barve.poudarek },
+                      ]}
+                    />
+                    <View
+                      style={[
+                        stili.temaPredogledPika,
+                        { backgroundColor: moznost.barve.sekundarna },
+                      ]}
+                    />
+                  </View>
+                </View>
+
+                <View style={stili.temaBesedilo}>
+                  <Text style={stili.temaNaziv}>{moznost.naziv}</Text>
+                  <Text style={stili.temaOpis}>{moznost.opis}</Text>
+                </View>
+
+                {aktiven ? (
+                  <View style={stili.temaAktivnaOznaka}>
+                    <Text style={stili.temaAktivnaBesedilo}>Aktivna</Text>
+                    <View style={stili.temaKljukica}>
+                      <IkonaKljukica
+                        velikost={13}
+                        barva={barve.tekstNaPrimarni}
+                        debelina={3}
+                      />
+                    </View>
+                  </View>
+                ) : (
+                  <View style={stili.temaRadio} />
+                )}
+              </Pressable>
+            </React.Fragment>
+          );
+        })}
       </View>
 
       <Text style={stili.razdelekNaslov}>NASTAVITVE</Text>
@@ -117,7 +200,7 @@ export function ProfilZaslon() {
           accessibilityLabel="Ponastavi današnji dan"
         >
           <View style={stili.akcijaIkonaPoudarek}>
-            <IkonaPonastavi velikost={18} barva={barve.poudarek} />
+            <IkonaPonastavi velikost={18} barva={barve.poudarekTekst} />
           </View>
           <View style={stili.akcijaBesedilo}>
             <Text style={stili.akcijaNaslov}>Ponastavi današnji dan</Text>
@@ -177,175 +260,264 @@ export function ProfilZaslon() {
   );
 }
 
-const stili = StyleSheet.create({
-  profilKartica: {
-    backgroundColor: barve.kartica,
-    borderWidth: 1,
-    borderColor: barve.obroba,
-    borderRadius: 20,
-    padding: 22,
-    alignItems: 'center',
-    marginBottom: 22,
-  },
-  avatarVeliki: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
-    backgroundColor: barve.povrsina,
-    borderWidth: 2,
-    borderColor: barve.obrobaMocna,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: razmiki.md,
-  },
-  avatarVelikiBesedilo: {
-    color: barve.poudarek,
-    fontSize: 30,
-    fontWeight: '800',
-  },
-  ime: {
-    color: barve.tekst,
-    fontSize: 22,
-    fontWeight: '800',
-    letterSpacing: -0.3,
-    textAlign: 'center',
-  },
-  clanOd: {
-    color: barve.tekstMehki,
-    fontSize: 12.5,
-    marginTop: 4,
-    textAlign: 'center',
-  },
-  pregledVrstica: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'stretch',
-    marginTop: 18,
-    paddingTop: 16,
-    borderTopWidth: 1,
-    borderTopColor: barve.obroba,
-  },
-  pregledElement: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  pregledLocilo: {
-    width: 1,
-    height: 38,
-    backgroundColor: barve.obroba,
-  },
-  pregledZaporedjeVrstica: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  pregledVrednost: {
-    color: barve.tekst,
-    fontSize: 20,
-    fontWeight: '800',
-  },
-  pregledOznaka: {
-    color: barve.tekstMehki,
-    fontSize: 11.5,
-    marginTop: 3,
-    textAlign: 'center',
-  },
-  razdelekNaslov: {
-    color: barve.tekstTemen,
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 1.5,
-    marginBottom: 8,
-    marginLeft: 4,
-  },
-  akcijeKartica: {
-    backgroundColor: barve.kartica,
-    borderWidth: 1,
-    borderColor: barve.obroba,
-    borderRadius: zaobljenost.lg,
-    overflow: 'hidden',
-    marginBottom: 16,
-  },
-  akcija: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: razmiki.md,
-    padding: razmiki.lg,
-  },
-  pritisnjeno: {
-    opacity: 0.75,
-  },
-  akcijaIkonaPoudarek: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: barve.povrsina,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  akcijaIkonaNevarnost: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: barve.povrsina,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  akcijaBesedilo: {
-    flex: 1,
-  },
-  akcijaNaslov: {
-    color: barve.tekst,
-    fontSize: 14.5,
-    fontWeight: '700',
-  },
-  akcijaNaslovNevarnost: {
-    color: barve.opozorilo,
-  },
-  akcijaOpis: {
-    color: barve.tekstMehki,
-    fontSize: 12,
-    lineHeight: 17,
-    marginTop: 3,
-  },
-  loclino: {
-    height: 1,
-    backgroundColor: barve.obroba,
-    marginHorizontal: razmiki.lg,
-  },
-  onasKartica: {
-    backgroundColor: barve.kartica,
-    borderWidth: 1,
-    borderColor: barve.obroba,
-    borderRadius: zaobljenost.lg,
-    padding: razmiki.lg,
-    marginBottom: 14,
-  },
-  onasOpis: {
-    color: barve.tekstMehki,
-    fontSize: 12.5,
-    lineHeight: 19,
-    marginTop: 12,
-  },
-  onasNoga: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 8,
-    marginTop: 14,
-    paddingTop: 12,
-    borderTopWidth: 1,
-    borderTopColor: barve.obrobaSibka,
-  },
-  onasNogaBesedilo: {
-    flex: 1,
-    color: barve.tekstTemen,
-    fontSize: 11.5,
-    lineHeight: 17,
-  },
-  verzija: {
-    color: barve.tekstTemen,
-    fontSize: 11,
-    textAlign: 'center',
-    marginBottom: 4,
-  },
-});
+function ustvariStile(barve: BarveTeme) {
+  return StyleSheet.create({
+    profilKartica: {
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: 20,
+      padding: 22,
+      alignItems: 'center',
+      marginBottom: 22,
+    },
+    avatarVeliki: {
+      width: 76,
+      height: 76,
+      borderRadius: 38,
+      backgroundColor: barve.povrsina,
+      borderWidth: 2,
+      borderColor: barve.obrobaMocna,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: razmiki.md,
+    },
+    avatarVelikiBesedilo: {
+      color: barve.poudarekTekst,
+      fontSize: 30,
+      fontWeight: '800',
+    },
+    ime: {
+      color: barve.tekst,
+      fontSize: 22,
+      fontWeight: '800',
+      letterSpacing: -0.3,
+      textAlign: 'center',
+    },
+    clanOd: {
+      color: barve.tekstMehki,
+      fontSize: 12.5,
+      marginTop: 4,
+      textAlign: 'center',
+    },
+    pregledVrstica: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'stretch',
+      marginTop: 18,
+      paddingTop: 16,
+      borderTopWidth: 1,
+      borderTopColor: barve.obroba,
+    },
+    pregledElement: {
+      flex: 1,
+      alignItems: 'center',
+    },
+    pregledLocilo: {
+      width: 1,
+      height: 38,
+      backgroundColor: barve.obroba,
+    },
+    pregledZaporedjeVrstica: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+    },
+    pregledVrednost: {
+      color: barve.tekst,
+      fontSize: 20,
+      fontWeight: '800',
+    },
+    pregledOznaka: {
+      color: barve.tekstMehki,
+      fontSize: 11.5,
+      marginTop: 3,
+      textAlign: 'center',
+    },
+    razdelekNaslov: {
+      color: barve.tekstTemen,
+      fontSize: 11,
+      fontWeight: '800',
+      letterSpacing: 1.5,
+      marginBottom: 8,
+      marginLeft: 4,
+    },
+    razdelekNaslovTema: {
+      color: barve.tekstTemen,
+      fontSize: 12,
+      fontWeight: '800',
+      letterSpacing: 0.4,
+      marginBottom: 8,
+      marginLeft: 4,
+    },
+    temeKartica: {
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: zaobljenost.lg,
+      overflow: 'hidden',
+      marginBottom: 16,
+    },
+    temaMoznost: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: razmiki.md,
+      paddingHorizontal: razmiki.lg,
+      paddingVertical: 12,
+    },
+    temaMoznostAktivna: {
+      backgroundColor: barve.povrsina,
+    },
+    temaPredogled: {
+      width: 46,
+      height: 46,
+      borderRadius: 12,
+      borderWidth: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    temaPredogledKartica: {
+      width: 31,
+      height: 25,
+      borderRadius: 7,
+      borderWidth: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 3,
+    },
+    temaPredogledPika: {
+      width: 6,
+      height: 6,
+      borderRadius: 3,
+    },
+    temaBesedilo: {
+      flex: 1,
+    },
+    temaNaziv: {
+      color: barve.tekst,
+      fontSize: 14.5,
+      fontWeight: '700',
+    },
+    temaOpis: {
+      color: barve.tekstMehki,
+      fontSize: 11.5,
+      marginTop: 2,
+    },
+    temaAktivnaOznaka: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    temaAktivnaBesedilo: {
+      color: barve.tekst,
+      fontSize: 10.5,
+      fontWeight: '800',
+    },
+    temaKljukica: {
+      width: 22,
+      height: 22,
+      borderRadius: 11,
+      backgroundColor: barve.primarna,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    temaRadio: {
+      width: 22,
+      height: 22,
+      borderRadius: 11,
+      borderWidth: 2,
+      borderColor: barve.obrobaMocna,
+    },
+    akcijeKartica: {
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: zaobljenost.lg,
+      overflow: 'hidden',
+      marginBottom: 16,
+    },
+    akcija: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: razmiki.md,
+      padding: razmiki.lg,
+    },
+    pritisnjeno: {
+      opacity: 0.75,
+    },
+    akcijaIkonaPoudarek: {
+      width: 38,
+      height: 38,
+      borderRadius: 12,
+      backgroundColor: barve.povrsina,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    akcijaIkonaNevarnost: {
+      width: 38,
+      height: 38,
+      borderRadius: 12,
+      backgroundColor: barve.povrsina,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    akcijaBesedilo: {
+      flex: 1,
+    },
+    akcijaNaslov: {
+      color: barve.tekst,
+      fontSize: 14.5,
+      fontWeight: '700',
+    },
+    akcijaNaslovNevarnost: {
+      color: barve.opozorilo,
+    },
+    akcijaOpis: {
+      color: barve.tekstMehki,
+      fontSize: 12,
+      lineHeight: 17,
+      marginTop: 3,
+    },
+    loclino: {
+      height: 1,
+      backgroundColor: barve.obroba,
+      marginHorizontal: razmiki.lg,
+    },
+    onasKartica: {
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: zaobljenost.lg,
+      padding: razmiki.lg,
+      marginBottom: 14,
+    },
+    onasOpis: {
+      color: barve.tekstMehki,
+      fontSize: 12.5,
+      lineHeight: 19,
+      marginTop: 12,
+    },
+    onasNoga: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: 8,
+      marginTop: 14,
+      paddingTop: 12,
+      borderTopWidth: 1,
+      borderTopColor: barve.obrobaSibka,
+    },
+    onasNogaBesedilo: {
+      flex: 1,
+      color: barve.tekstTemen,
+      fontSize: 11.5,
+      lineHeight: 17,
+    },
+    verzija: {
+      color: barve.tekstTemen,
+      fontSize: 11,
+      textAlign: 'center',
+      marginBottom: 4,
+    },
+  });
+}

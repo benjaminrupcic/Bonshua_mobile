@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { barve } from '../teme';
+import { useTema } from '../kontekst/TemaKontekst';
 
 type Props = {
   odstotek: number;
@@ -13,9 +13,12 @@ type Props = {
 export function VrsticaNapredka({
   odstotek,
   visina = 10,
-  barva = barve.poudarek,
-  ozadje = barve.povrsina,
+  barva,
+  ozadje,
 }: Props) {
+  const { barve } = useTema();
+  const barvaPolnila = barva ?? barve.poudarek;
+  const barvaOzadja = ozadje ?? barve.obroba;
   const varenOdstotek = Math.max(0, Math.min(100, Math.round(odstotek)));
 
   return (
@@ -25,7 +28,7 @@ export function VrsticaNapredka({
         {
           height: visina,
           borderRadius: visina / 2,
-          backgroundColor: ozadje,
+          backgroundColor: barvaOzadja,
         },
       ]}
     >
@@ -35,7 +38,7 @@ export function VrsticaNapredka({
           {
             width: `${varenOdstotek}%`,
             borderRadius: visina / 2,
-            backgroundColor: barva,
+            backgroundColor: barvaPolnila,
           },
         ]}
       />

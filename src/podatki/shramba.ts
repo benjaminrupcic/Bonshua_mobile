@@ -1,5 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { DnevniZapis, Uporabnik, Zgodovina } from '../vrste';
+import {
+  jeIdTeme,
+  PRIVZETA_TEMA,
+  type IdTeme,
+} from '../teme';
 import { NALOGE } from './naloge';
 
 // Ključi so usklajeni s spletno različico Bonshua:
@@ -7,6 +12,7 @@ import { NALOGE } from './naloge';
 // - bonshua_aktivnosti_<kodirano ime>_<YYYY-MM-DD>: JSON { idNaloge: true/false }
 const KLJUC_UPORABNIK = 'bonshua_uporabnik';
 const PREDPONA_AKTIVNOSTI = 'bonshua_aktivnosti_';
+const KLJUC_TEMA = 'bonshua_tema';
 const GOSCI = 'gost';
 
 // Starejša ključa prejšnje različice te Android aplikacije (za migracijo).
@@ -185,6 +191,23 @@ export function migrirajPodatke(): Promise<void> {
     });
   }
   return migracijaObljuba;
+}
+
+// ---------- Tema ----------
+
+// Shranjena izbira teme; ob manjkajoči ali neveljavni vrednosti vrne privzeto.
+export async function naloziTemo(): Promise<IdTeme> {
+  try {
+    const shranjena = await AsyncStorage.getItem(KLJUC_TEMA);
+    return jeIdTeme(shranjena) ? shranjena : PRIVZETA_TEMA;
+  } catch (napaka) {
+    console.warn('Bonshua: izbrane teme ni bilo mogoče naložiti.', napaka);
+    return PRIVZETA_TEMA;
+  }
+}
+
+export async function shraniTemo(tema: IdTeme): Promise<void> {
+  await AsyncStorage.setItem(KLJUC_TEMA, tema);
 }
 
 // ---------- Uporabnik ----------

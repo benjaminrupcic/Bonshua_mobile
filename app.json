@@ -4,7 +4,7 @@
     "slug": "RPS_bonshua_android",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/RPS_bonshua_logo.png",
+    "icon": "./assets/bonshua_icon.png",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0C110F",
     "ios": {
@@ -13,14 +13,14 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#0C110F",
-        "foregroundImage": "./assets/RPS_bonshua_logo.png",
+        "foregroundImage": "./assets/bonshua_icon.png",
         "backgroundImage": "./assets/android-icon-background.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.benjaminrupcic.bonshua"
     },
     "web": {
-      "favicon": "./assets/RPS_bonshua_logo.png"
+      "favicon": "./assets/bonshua_logo.png"
     },
     "extra": {
       "eas": {
@@ -32,7 +32,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#0C110F",
-          "image": "./assets/RPS_bonshua_logo.png",
+          "image": "./assets/bonshua_logo.png",
           "imageWidth": 200,
           "resizeMode": "contain"
         }

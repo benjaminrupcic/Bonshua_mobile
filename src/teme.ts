@@ -1,26 +1,161 @@
-// Osrednje barve, mere in zaobljenosti aplikacije Bonshua.
-// Globoka temno zelena / gozdna tema s poudarki iz nasičenih zelenih odtenkov.
+// Osrednje teme, mere in zaobljenosti aplikacije Bonshua.
+// Vsaka tema je tipizirana paleta z enakimi semantičnimi tokeni, da vsi
+// zasloni in komponente ob spremembi teme takoj dobijo nove barve.
 
-export const barve = {
+export type IdTeme = 'default' | 'light' | 'blue' | 'pink';
+
+export type BarveTeme = {
   // Osnovna paleta
-  ozadje: '#0C110F',
-  kartica: '#131C18',
-  povrsina: '#1B2721',
-  obroba: '#26382F',
-  primarna: '#2E8B57',
-  poudarek: '#45B06E',
-  tekst: '#E8F1EC',
-  tekstMehki: '#95A89E',
-  opozorilo: '#D96B52',
+  ozadje: string;
+  kartica: string;
+  povrsina: string;
+  obroba: string;
+  primarna: string;
+  poudarek: string;
+  tekst: string;
+  tekstMehki: string;
+  opozorilo: string;
 
-  // Pomožni odtenki iste palete (brez prosojnih prekrivalnih slojev)
-  ozadjeGloboko: '#080B0A',
-  vnos: '#0C110F',
-  obrobaMocna: '#3B5948',
-  obrobaSibka: '#1F2E26',
-  tekstTemen: '#6F8379',
-  tekstNaPrimarni: '#0C110F',
-} as const;
+  // Pomožni odtenki iste palete
+  poudarekTekst: string;
+  sekundarna: string;
+  ozadjeGloboko: string;
+  vnos: string;
+  obrobaMocna: string;
+  obrobaSibka: string;
+  tekstTemen: string;
+  tekstNaPrimarni: string;
+};
+
+export type Tema = {
+  id: IdTeme;
+  naziv: string;
+  opis: string;
+  temna: boolean;
+  barve: BarveTeme;
+};
+
+export const PRIVZETA_TEMA: IdTeme = 'default';
+
+export const TEME: Record<IdTeme, Tema> = {
+  default: {
+    id: 'default',
+    naziv: 'Bonshua',
+    opis: 'Gozdno zelena',
+    temna: true,
+    barve: {
+      ozadje: '#0C110F',
+      kartica: '#141C18',
+      povrsina: '#1B2721',
+      obroba: '#26382F',
+      primarna: '#2E8B57',
+      poudarek: '#45B06E',
+      tekst: '#E8F1EC',
+      tekstMehki: '#95A89E',
+      opozorilo: '#D96B52',
+      poudarekTekst: '#45B06E',
+      sekundarna: '#2E8B57',
+      ozadjeGloboko: '#080B0A',
+      vnos: '#0C110F',
+      obrobaMocna: '#3B5948',
+      obrobaSibka: '#1F2E26',
+      tekstTemen: '#6F8379',
+      tekstNaPrimarni: '#0C110F',
+    },
+  },
+  light: {
+    id: 'light',
+    naziv: 'Bela',
+    opis: 'Svetla in visokokontrastna',
+    temna: false,
+    barve: {
+      ozadje: '#FFFFFF',
+      kartica: '#F4F5F7',
+      povrsina: '#FFFFFF',
+      obroba: '#E5E7EB',
+      primarna: '#18181B',
+      poudarek: '#18181B',
+      tekst: '#111827',
+      tekstMehki: '#6B7280',
+      opozorilo: '#B91C1C',
+      poudarekTekst: '#18181B',
+      sekundarna: '#71717A',
+      ozadjeGloboko: '#FFFFFF',
+      vnos: '#FFFFFF',
+      obrobaMocna: '#D1D5DB',
+      obrobaSibka: '#E2E5EA',
+      tekstTemen: '#5F6875',
+      tekstNaPrimarni: '#FFFFFF',
+    },
+  },
+  blue: {
+    id: 'blue',
+    naziv: 'Modra',
+    opis: 'Temno modri odtenki',
+    temna: true,
+    barve: {
+      ozadje: '#09111B',
+      kartica: '#111F30',
+      povrsina: '#172A40',
+      obroba: '#1E3552',
+      primarna: '#3B82F6',
+      poudarek: '#3B82F6',
+      tekst: '#EFF6FF',
+      tekstMehki: '#93A9C7',
+      opozorilo: '#F87171',
+      poudarekTekst: '#60A5FA',
+      sekundarna: '#93C5FD',
+      ozadjeGloboko: '#060C14',
+      vnos: '#09111B',
+      obrobaMocna: '#2B4C72',
+      obrobaSibka: '#16283C',
+      tekstTemen: '#7D96B8',
+      tekstNaPrimarni: '#06101F',
+    },
+  },
+  pink: {
+    id: 'pink',
+    naziv: 'Roza',
+    opis: 'Hot pink in svetlo roza',
+    temna: true,
+    barve: {
+      ozadje: '#2A1320',
+      kartica: '#3D1D30',
+      povrsina: '#4F2540',
+      obroba: '#6E3757',
+      primarna: '#FF2D87',
+      poudarek: '#FF2D87',
+      tekst: '#FFF5F9',
+      tekstMehki: '#F3C6DC',
+      opozorilo: '#FFB4A8',
+      poudarekTekst: '#F9A8D4',
+      sekundarna: '#F9A8D4',
+      ozadjeGloboko: '#1F0C18',
+      vnos: '#2A1320',
+      obrobaMocna: '#8A4A6C',
+      obrobaSibka: '#552A45',
+      tekstTemen: '#D9A3BE',
+      tekstNaPrimarni: '#1F0C18',
+    },
+  },
+};
+
+// Vrstni red možnosti v izbirniku teme na zaslonu Profil.
+export const SEZNAM_TEM: readonly Tema[] = [
+  TEME.default,
+  TEME.light,
+  TEME.blue,
+  TEME.pink,
+];
+
+export function jeIdTeme(vrednost: unknown): vrednost is IdTeme {
+  return (
+    vrednost === 'default' ||
+    vrednost === 'light' ||
+    vrednost === 'blue' ||
+    vrednost === 'pink'
+  );
+}
 
 export const razmiki = {
   xs: 4,

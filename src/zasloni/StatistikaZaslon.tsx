@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useBonshua } from '../kontekst/BonshuaKontekst';
+import { useTemaStile } from '../kontekst/TemaKontekst';
 import { Zaslon } from '../components/Zaslon';
 import { GlavaZaslona } from '../components/GlavaZaslona';
 import { KarticaStatistike } from '../components/KarticaStatistike';
@@ -20,10 +21,12 @@ import {
   zadnjihSedemDni,
 } from '../podatki/izracuni';
 import { oblikaDni, oblikaNalog } from '../podatki/besedila';
-import { barve, razmiki, zaobljenost } from '../teme';
+import type { BarveTeme } from '../teme';
+import { razmiki, zaobljenost } from '../teme';
 
 // Zaslon Statistika: zaporedje, skupni dosežki, graf 7 dni in navade.
 export function StatistikaZaslon() {
+  const { barve, stili } = useTemaStile(ustvariStile);
   const {
     zgodovina,
     danes,
@@ -46,14 +49,14 @@ export function StatistikaZaslon() {
 
       <View style={stili.vrsticaKartic}>
         <KarticaStatistike
-          ikona={<IkonaOgenj velikost={18} barva={barve.poudarek} />}
+          ikona={<IkonaOgenj velikost={18} barva={barve.poudarekTekst} />}
           ozadjeIkone={barve.povrsina}
           vrednost={String(zaporedje)}
           enota={oblikaDni(zaporedje)}
           oznaka="Zaporedni dnevi"
         />
         <KarticaStatistike
-          ikona={<IkonaBambus velikost={18} barva={barve.poudarek} />}
+          ikona={<IkonaBambus velikost={18} barva={barve.poudarekTekst} />}
           ozadjeIkone={barve.povrsina}
           vrednost={String(zakljuceniDnevi)}
           enota={oblikaDni(zakljuceniDnevi)}
@@ -63,14 +66,16 @@ export function StatistikaZaslon() {
 
       <View style={stili.vrsticaKartic}>
         <KarticaStatistike
-          ikona={<IkonaStatistika velikost={18} barva={barve.poudarek} />}
+          ikona={
+            <IkonaStatistika velikost={18} barva={barve.poudarekTekst} />
+          }
           ozadjeIkone={barve.povrsina}
           vrednost={String(skupajNalog)}
           enota={oblikaNalog(skupajNalog)}
           oznaka="Skupaj opravljene naloge"
         />
         <KarticaStatistike
-          ikona={<IkonaKoledar velikost={18} barva={barve.poudarek} />}
+          ikona={<IkonaKoledar velikost={18} barva={barve.poudarekTekst} />}
           ozadjeIkone={barve.povrsina}
           vrednost={String(aktivniDnevi)}
           enota={oblikaDni(aktivniDnevi)}
@@ -83,7 +88,7 @@ export function StatistikaZaslon() {
         <Text style={stili.karticaNaslov}>Zadnjih 7 dni</Text>
         <Text style={stili.karticaPodnaslov}>
           Odstotek opravljenih nalog na posamezen dan. Današnji dan je
-          obarvan zeleno.
+          poudarjen z barvo aktivne teme.
         </Text>
         <GrafTedna dnevi={sedemDni} />
       </View>
@@ -124,7 +129,7 @@ export function StatistikaZaslon() {
                   <IkonaNaloge
                     vrsta={zapis.naloga.ikona}
                     velikost={16}
-                    barva={barve.poudarek}
+                    barva={barve.poudarekTekst}
                   />
                 </View>
                 <Text style={stili.nalogaIme} numberOfLines={1}>
@@ -146,101 +151,103 @@ export function StatistikaZaslon() {
   );
 }
 
-const stili = StyleSheet.create({
-  vrsticaKartic: {
-    flexDirection: 'row',
-    gap: razmiki.md,
-    marginBottom: razmiki.md,
-  },
-  kartica: {
-    backgroundColor: barve.kartica,
-    borderWidth: 1,
-    borderColor: barve.obroba,
-    borderRadius: zaobljenost.lg,
-    padding: 18,
-    marginBottom: 14,
-  },
-  karticaNaslov: {
-    color: barve.tekst,
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  karticaPodnaslov: {
-    color: barve.tekstMehki,
-    fontSize: 12.5,
-    lineHeight: 18,
-    marginTop: 4,
-  },
-  povprecjeGlava: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: razmiki.md,
-    marginBottom: razmiki.md,
-  },
-  povprecjeBesedilo: {
-    flex: 1,
-  },
-  povprecjeOdstotek: {
-    color: barve.poudarek,
-    fontSize: 24,
-    fontWeight: '800',
-    letterSpacing: -0.4,
-  },
-  praznoOkno: {
-    marginTop: 16,
-    padding: 14,
-    borderRadius: zaobljenost.md,
-    backgroundColor: barve.vnos,
-    borderWidth: 1,
-    borderColor: barve.obrobaSibka,
-  },
-  praznoBesedilo: {
-    color: barve.tekstMehki,
-    fontSize: 12.5,
-    lineHeight: 19,
-  },
-  nalogaVrstica: {
-    marginTop: 16,
-  },
-  nalogaGlava: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  nalogaIkona: {
-    width: 30,
-    height: 30,
-    borderRadius: 9,
-    backgroundColor: barve.povrsina,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  nalogaIme: {
-    flex: 1,
-    color: barve.tekst,
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  nalogaStevilo: {
-    color: barve.tekstMehki,
-    fontSize: 11.5,
-    fontWeight: '700',
-  },
-  nalogaNapredek: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    marginTop: 8,
-    paddingLeft: 38,
-  },
-  nalogaVrsticaOkvir: {
-    flex: 1,
-  },
-  nalogaOdstotek: {
-    width: 42,
-    textAlign: 'right',
-    color: barve.tekstTemen,
-    fontSize: 11,
-    fontWeight: '700',
-  },
-});
+function ustvariStile(barve: BarveTeme) {
+  return StyleSheet.create({
+    vrsticaKartic: {
+      flexDirection: 'row',
+      gap: razmiki.md,
+      marginBottom: razmiki.md,
+    },
+    kartica: {
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: zaobljenost.lg,
+      padding: 18,
+      marginBottom: 14,
+    },
+    karticaNaslov: {
+      color: barve.tekst,
+      fontSize: 16,
+      fontWeight: '800',
+    },
+    karticaPodnaslov: {
+      color: barve.tekstMehki,
+      fontSize: 12.5,
+      lineHeight: 18,
+      marginTop: 4,
+    },
+    povprecjeGlava: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: razmiki.md,
+      marginBottom: razmiki.md,
+    },
+    povprecjeBesedilo: {
+      flex: 1,
+    },
+    povprecjeOdstotek: {
+      color: barve.poudarekTekst,
+      fontSize: 24,
+      fontWeight: '800',
+      letterSpacing: -0.4,
+    },
+    praznoOkno: {
+      marginTop: 16,
+      padding: 14,
+      borderRadius: zaobljenost.md,
+      backgroundColor: barve.vnos,
+      borderWidth: 1,
+      borderColor: barve.obrobaSibka,
+    },
+    praznoBesedilo: {
+      color: barve.tekstMehki,
+      fontSize: 12.5,
+      lineHeight: 19,
+    },
+    nalogaVrstica: {
+      marginTop: 16,
+    },
+    nalogaGlava: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
+    nalogaIkona: {
+      width: 30,
+      height: 30,
+      borderRadius: 9,
+      backgroundColor: barve.povrsina,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    nalogaIme: {
+      flex: 1,
+      color: barve.tekst,
+      fontSize: 13,
+      fontWeight: '600',
+    },
+    nalogaStevilo: {
+      color: barve.tekstMehki,
+      fontSize: 11.5,
+      fontWeight: '700',
+    },
+    nalogaNapredek: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      marginTop: 8,
+      paddingLeft: 38,
+    },
+    nalogaVrsticaOkvir: {
+      flex: 1,
+    },
+    nalogaOdstotek: {
+      width: 42,
+      textAlign: 'right',
+      color: barve.tekstTemen,
+      fontSize: 11,
+      fontWeight: '700',
+    },
+  });
+}
