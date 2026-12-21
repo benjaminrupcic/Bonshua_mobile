@@ -21,7 +21,9 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "ota:preview": "eas update --channel preview --environment preview --platform android",
+    "ota:production": "eas update --channel production --environment production --platform android"
   },
   "private": true
 }

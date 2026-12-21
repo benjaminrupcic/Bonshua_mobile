@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TemaPonudnik, useTema, useTemaStile } from './src/kontekst/TemaKontekst';
 import { BonshuaPonudnik, useBonshua } from './src/kontekst/BonshuaKontekst';
+import { PosodobitvePonudnik } from './src/kontekst/PosodobitveKontekst';
 import { ZdravjePonudnik } from './src/kontekst/ZdravjeKontekst';
 import type { Zavihek } from './src/vrste';
 import type { BarveTeme } from './src/teme';
@@ -70,11 +71,13 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <TemaPonudnik>
-        <BonshuaPonudnik>
-          <ZdravjePonudnik>
-            <Vsebina />
-          </ZdravjePonudnik>
-        </BonshuaPonudnik>
+        <PosodobitvePonudnik>
+          <BonshuaPonudnik>
+            <ZdravjePonudnik>
+              <Vsebina />
+            </ZdravjePonudnik>
+          </BonshuaPonudnik>
+        </PosodobitvePonudnik>
       </TemaPonudnik>
     </SafeAreaProvider>
   );

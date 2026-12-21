@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import { useBonshua } from '../kontekst/BonshuaKontekst';
+import { usePosodobitve } from '../kontekst/PosodobitveKontekst';
 import { useTema, useTemaStile } from '../kontekst/TemaKontekst';
 import { useZdravje } from '../kontekst/ZdravjeKontekst';
 import { Zaslon } from '../components/Zaslon';
@@ -50,10 +51,32 @@ export function ProfilZaslon() {
     nastaviVir,
     sinhronizirajZdaj,
   } = useZdravje();
+  const {
+    naVoljo: posodobitveNaVoljo,
+    kanal: kanalPosodobitev,
+    razlicicaIzvajanja,
+    vgrajenaIzdaja,
+    datumPosodobitve,
+    preverjam: preverjamPosodobitve,
+    prenasam: prenasamPosodobitev,
+    znovaZaganjam,
+    zadnjePreverjanje,
+    sporocilo: sporociloPosodobitev,
+    preveriZdaj,
+  } = usePosodobitve();
 
   if (!uporabnik) return null;
 
   const clanOd = datumIzIso(uporabnik.casPrijave);
+  const posodobitveZasedene =
+    preverjamPosodobitve || prenasamPosodobitev || znovaZaganjam;
+  const oznakaGumbaPosodobitev = prenasamPosodobitev
+    ? 'Prenašam ...'
+    : znovaZaganjam
+      ? 'Znova zaganjam ...'
+      : preverjamPosodobitve
+        ? 'Preverjam ...'
+        : 'Preveri';
 
   const potrdiPonastavitev = () => {
     Alert.alert(
@@ -333,6 +356,127 @@ export function ProfilZaslon() {
         </View>
       </View>
 
+      <Text style={stili.razdelekNaslovTema}>Posodobitve</Text>
+      <View style={stili.povezaveKartica}>
+        {!posodobitveNaVoljo ? (
+          <View style={stili.povezavaVrstica}>
+            <View style={stili.povezavaIkona}>
+              <IkonaSinhronizacija
+                velikost={20}
+                barva={barve.poudarekTekst}
+              />
+            </View>
+            <View style={stili.povezavaBesedilo}>
+              <Text style={stili.povezavaNaslov}>Samodejne posodobitve</Text>
+              <Text style={stili.povezavaOpis}>
+                Na voljo samo v nameščeni aplikaciji (release build). V
+                razvojnem načinu se posodobitve ne preverjajo.
+              </Text>
+            </View>
+          </View>
+        ) : (
+          <>
+            <View style={stili.povezavaVrstica}>
+              <View style={stili.povezavaIkona}>
+                <IkonaSinhronizacija
+                  velikost={20}
+                  barva={barve.poudarekTekst}
+                />
+              </View>
+              <View style={stili.povezavaBesedilo}>
+                <View style={stili.povezavaNaslovVrstica}>
+                  <Text style={stili.povezavaNaslov}>
+                    Nameščena različica
+                  </Text>
+                  <View
+                    style={[
+                      stili.statusOznaka,
+                      !vgrajenaIzdaja && stili.statusOznakaPovezano,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        stili.statusBesedilo,
+                        !vgrajenaIzdaja && stili.statusBesediloPovezano,
+                      ]}
+                    >
+                      {vgrajenaIzdaja ? 'APK' : 'OTA'}
+                    </Text>
+                  </View>
+                </View>
+                <Text style={stili.povezavaOpis}>
+                  {kanalPosodobitev
+                    ? `Kanal ${kanalPosodobitev}`
+                    : 'Kanal ni določen'}{' '}
+                  ·{' '}
+                  {razlicicaIzvajanja
+                    ? `Runtime ${razlicicaIzvajanja}`
+                    : 'Runtime ni določen'}
+                </Text>
+                <Text style={stili.povezavaSporocilo}>
+                  {vgrajenaIzdaja
+                    ? 'Vgrajena izdaja (APK)'
+                    : 'Prenesena OTA posodobitev'}
+                  {datumPosodobitve
+                    ? ` · ${casPosodobitve(datumPosodobitve)}`
+                    : ''}
+                </Text>
+              </View>
+            </View>
+
+            <View style={stili.loclino} />
+            <View style={stili.sinhronizacijaNoga}>
+              <View style={stili.sinhronizacijaBesedilo}>
+                <Text style={stili.sinhronizacijaStanje}>
+                  {sporociloPosodobitev}
+                </Text>
+                <Text style={stili.sinhronizacijaOpomba}>
+                  {zadnjePreverjanje
+                    ? `Zadnje preverjanje: ${casSinhronizacije(
+                        zadnjePreverjanje.toISOString()
+                      )}`
+                    : 'Preverjanje se izvede samodejno ob zagonu in vrnitvi v aplikacijo.'}
+                </Text>
+              </View>
+              <Pressable
+                onPress={() => {
+                  preveriZdaj().catch((napaka) => {
+                    console.warn(
+                      'Bonshua: ročno preverjanje posodobitev ni uspelo.',
+                      napaka
+                    );
+                  });
+                }}
+                disabled={posodobitveZasedene}
+                style={({ pressed }) => [
+                  stili.sinhronizacijaGumb,
+                  pressed && stili.pritisnjeno,
+                  posodobitveZasedene && stili.gumbOnemogocen,
+                ]}
+                accessibilityRole="button"
+                accessibilityLabel="Preveri posodobitve"
+                accessibilityState={{ disabled: posodobitveZasedene }}
+              >
+                {posodobitveZasedene ? (
+                  <ActivityIndicator
+                    size="small"
+                    color={barve.tekstNaPrimarni}
+                  />
+                ) : (
+                  <IkonaSinhronizacija
+                    velikost={15}
+                    barva={barve.tekstNaPrimarni}
+                  />
+                )}
+                <Text style={stili.sinhronizacijaGumbBesedilo}>
+                  {oznakaGumbaPosodobitev}
+                </Text>
+              </Pressable>
+            </View>
+          </>
+        )}
+      </View>
+
       <Text style={stili.razdelekNaslov}>NASTAVITVE</Text>
       <View style={stili.akcijeKartica}>
         <Pressable
@@ -422,6 +566,16 @@ function oznakaStanja(stanje: StanjeVira): string {
     default:
       return '';
   }
+}
+
+function casPosodobitve(datum: Date): string {
+  if (Number.isNaN(datum.getTime())) return '';
+  const dan = String(datum.getDate()).padStart(2, '0');
+  const mesec = String(datum.getMonth() + 1).padStart(2, '0');
+  const leto = datum.getFullYear();
+  const ure = String(datum.getHours()).padStart(2, '0');
+  const minute = String(datum.getMinutes()).padStart(2, '0');
+  return `${dan}. ${mesec}. ${leto} ${ure}:${minute}`;
 }
 
 function casSinhronizacije(zapis: string): string {

@@ -1,0 +1,39 @@
+name: EAS Update (preview)
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - '.github/**'
+  workflow_dispatch:
+
+concurrency:
+  group: eas-update-preview
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Objavi OTA posodobitev
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Prenesi kodo
+        uses: actions/checkout@v4
+
+      - name: Nastavi Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Namesti odvisnosti
+        run: npm ci
+
+      - name: Objavi EAS Update
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          UPDATE_MESSAGE: ${{ github.event.head_commit.message || format('Ročna OTA posodobitev #{0}', github.run_number) }}
+        run: npx --yes eas-cli@latest update --channel preview --environment preview --platform android --message "$UPDATE_MESSAGE" --non-interactive
