@@ -6,7 +6,6 @@ on:
       - main
     paths-ignore:
       - '**.md'
-      - '.github/**'
   workflow_dispatch:
 
 concurrency:
@@ -35,5 +34,5 @@ jobs:
       - name: Objavi EAS Update
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          UPDATE_MESSAGE: ${{ github.event.head_commit.message || format('Ročna OTA posodobitev #{0}', github.run_number) }}
+          UPDATE_MESSAGE: "${{ github.event.head_commit.message || format('Ročna OTA posodobitev št. {0}', github.run_number) }}"
         run: npx --yes eas-cli@latest update --channel preview --environment preview --platform android --message "$UPDATE_MESSAGE" --non-interactive
