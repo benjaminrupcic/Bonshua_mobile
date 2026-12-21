@@ -294,6 +294,16 @@ export function IkonaSrce(props: LastnostiIkone) {
   );
 }
 
+export function IkonaPrehrana(props: LastnostiIkone) {
+  return (
+    <Okvir {...props}>
+      <Path d="M12 7.2 C10.2 5.6 7.3 5.8 5.7 8 C3.9 10.5 4.5 14.5 6.6 17.2 C8.1 19.2 10.1 19.6 12 18.6 C13.9 19.6 15.9 19.2 17.4 17.2 C19.5 14.5 20.1 10.5 18.3 8 C16.7 5.8 13.8 5.6 12 7.2 Z" />
+      <Path d="M12 7.2 C12 5.2 13.2 3.7 15.1 3.4" />
+      <Path d="M11.7 5 C10.5 3.9 9 3.9 7.9 4.6" />
+    </Okvir>
+  );
+}
+
 export function IkonaPovezava(props: LastnostiIkone) {
   return (
     <Okvir {...props}>

@@ -12,8 +12,10 @@ import {
   IkonaKoraki,
   IkonaOgenj,
   IkonaPovezava,
+  IkonaPrehrana,
   IkonaSeznam,
   IkonaSpanec,
+  IkonaSrce,
   IkonaVadba,
   IkonaVoda,
 } from '../components/Ikone';
@@ -100,6 +102,28 @@ export function DomovZaslon({ onOdpriNaloge, onOdpriProfil }: Props = {}) {
       oznaka: 'Popita voda',
       vir: oznakaVira(metrike.voda.source),
       ikona: <IkonaVoda velikost={18} barva={barve.poudarekTekst} />,
+    });
+  }
+
+  if (jeMetrikaVidna(metrike.srce)) {
+    zdravstveneKartice.push({
+      kljuc: 'srce',
+      vrednost: formatirajStevilo(metrike.srce.vrednost),
+      enota: 'bpm',
+      oznaka: 'Povprečni utrip',
+      vir: oznakaVira(metrike.srce.source),
+      ikona: <IkonaSrce velikost={18} barva={barve.poudarekTekst} />,
+    });
+  }
+
+  if (jeMetrikaVidna(metrike.prehrana)) {
+    zdravstveneKartice.push({
+      kljuc: 'prehrana',
+      vrednost: formatirajStevilo(metrike.prehrana.vrednost),
+      enota: 'kcal',
+      oznaka: 'Prehrana danes',
+      vir: oznakaVira(metrike.prehrana.source),
+      ikona: <IkonaPrehrana velikost={18} barva={barve.poudarekTekst} />,
     });
   }
 
@@ -268,7 +292,8 @@ export function DomovZaslon({ onOdpriNaloge, onOdpriProfil }: Props = {}) {
             <Text style={stili.povezavaNaslov}>Več statistik z povezavami</Text>
             <Text style={stili.povezavaOpis}>
               Poveži Health Connect in sistemski koledar v Profilu, da se tukaj
-              prikažejo koraki, spanec, vadbe, voda in današnji dogodki.
+              prikažejo koraki, spanec, srce, vadbe, voda, prehrana in današnji
+              dogodki.
             </Text>
             {onOdpriProfil ? (
               <Pressable

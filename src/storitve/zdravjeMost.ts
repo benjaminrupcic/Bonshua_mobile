@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import type { DnevniPregled } from '../vrste';
+import { ustvariAndroidPlatformniAdapter } from './zdravjeAndroid';
 
 // Enoten podatkovni model za statistiko na domačem zaslonu.
 // Vsaka metrika nosi podatek o razpoložljivosti, viru in vrednosti.
@@ -55,6 +56,8 @@ export type SuroviZdravstveniPodatki = {
   spanecMinut: number | null;
   vadbe: number | null;
   vodaMl: number | null;
+  srceBpm: number | null;
+  prehranaKcal: number | null;
 };
 
 export type RezultatVira<T> =
@@ -65,6 +68,7 @@ export interface ZdravstveniAdapter {
   readonly id: 'health_connect' | 'health_kit';
   readonly naziv: string;
   jeNaVoljo(): boolean;
+  zahtevajDovoljenje(): Promise<boolean>;
   preberiDanes(datum: string): Promise<RezultatVira<SuroviZdravstveniPodatki>>;
 }
 
@@ -72,6 +76,7 @@ export interface KoledarskiAdapter {
   readonly id: 'calendar' | 'event_kit';
   readonly naziv: string;
   jeNaVoljo(): boolean;
+  zahtevajDovoljenje(): Promise<boolean>;
   preberiDogodkeDanes(
     datum: string
   ): Promise<RezultatVira<KoledarskiDogodek[]>>;
@@ -122,6 +127,8 @@ export type ZdravjeMetrike = {
   spanec: Metrika<number>;
   vadbe: Metrika<number>;
   voda: Metrika<number>;
+  srce: Metrika<number>;
+  prehrana: Metrika<number>;
   koledar: Metrika<KoledarskiDogodek[]>;
   naloge: Metrika<number>;
   zaporedje: Metrika<number>;
@@ -139,9 +146,9 @@ export function nastaviPlatformniAdapter(
   platformniAdapter = adapter;
 }
 
-// V tej različici nativna modula Health Connect in koledar še nista vgrajena,
-// zato adapterja vrneta stanje "ni na voljo". Ko ju dodamo v nativni build,
-// tukaj vrnemo implementaciji vmesnikov brez sprememb zaslonov in konteksta.
+// Na Androidu vrnemo prava adapterja za Health Connect in sistemski koledar.
+// Modula se naložita šele ob klicu (glej zdravjeAndroid.ts), zato ta funkcija
+// deluje tudi v Expo Go in na platformah brez nativnih modulov.
 export function ustvariPrivzetiPlatformniAdapter(): PlatformniAdapter {
   const platforma: PlatformniAdapter['platforma'] =
     Platform.OS === 'android'
@@ -151,6 +158,10 @@ export function ustvariPrivzetiPlatformniAdapter(): PlatformniAdapter {
         : Platform.OS === 'web'
           ? 'web'
           : 'drugo';
+
+  if (platforma === 'android') {
+    return ustvariAndroidPlatformniAdapter();
+  }
 
   return {
     platforma,
@@ -179,8 +190,8 @@ function nazivVira(id: IdVira): string {
 
 function opisVira(id: IdVira): string {
   return id === 'health_connect'
-    ? 'Koraki, spanec, vadbe in voda (samo branje).'
-    : 'Današnji dogodki iz sistemskega koledarja.';
+    ? 'Koraki, spanec, vadbe, voda, srce in prehrana (samo branje).'
+    : 'Današnji dogodki iz sistemskega koledarja (samo branje).';
 }
 
 function sporociloNiNaVoljo(id: IdVira): string {
@@ -297,6 +308,9 @@ export async function sinhronizirajVire(vhod: {
   datum: string;
   nastavitve: NastavitveVirov;
   adapter?: PlatformniAdapter;
+  // Prošnje za dovoljenja sprožimo le ob uporabnikovi akciji (gumb Sinhroniziraj),
+  // ne ob samodejni sinhronizaciji ob zagonu.
+  zahtevajDovoljenja?: boolean;
 }): Promise<RezultatSinhronizacije> {
   const adapter = vhod.adapter ?? pridobiPlatformniAdapter();
   const healthAdapter = adapter.zdravje;
@@ -321,6 +335,9 @@ export async function sinhronizirajVire(vhod: {
     };
   } else {
     try {
+      if (vhod.zahtevajDovoljenja) {
+        await healthAdapter.zahtevajDovoljenje();
+      }
       zdravje = await healthAdapter.preberiDanes(vhod.datum);
     } catch (napaka) {
       console.warn(
@@ -354,6 +371,9 @@ export async function sinhronizirajVire(vhod: {
     };
   } else {
     try {
+      if (vhod.zahtevajDovoljenja) {
+        await koledarAdapter.zahtevajDovoljenje();
+      }
       koledar = await koledarAdapter.preberiDogodkeDanes(vhod.datum);
     } catch (napaka) {
       console.warn(
@@ -416,6 +436,12 @@ export function ustvariPrazneMetrike(): ZdravjeMetrike {
     spanec: praznaMetrika<number>('spanec', 'Spanec', 'Spanec ponoči'),
     vadbe: praznaMetrika<number>('vadbe', 'Vadbe', 'Vadbe danes'),
     voda: praznaMetrika<number>('voda', 'Voda', 'Popita voda danes'),
+    srce: praznaMetrika<number>('srce', 'Srce', 'Povprečni utrip danes'),
+    prehrana: praznaMetrika<number>(
+      'prehrana',
+      'Prehrana',
+      'Energija hrane danes'
+    ),
     koledar: praznaMetrika<KoledarskiDogodek[]>(
       'koledar',
       'Današnji dogodki',
@@ -518,6 +544,38 @@ export function sestaviMetrike(vhod: {
         }
       : praznaMetrika<number>('voda', 'Voda', 'Popita voda danes');
 
+  const srceRaw = zdravje?.podatki.srceBpm ?? null;
+  const srce: Metrika<number> =
+    zdravje && srceRaw !== null && srceRaw > 0
+      ? {
+          id: 'srce',
+          naslov: 'Srce',
+          vrednost: Math.round(srceRaw),
+          available: true,
+          source: zdravje.source,
+          enota: 'bpm',
+          opis: 'Povprečni utrip danes',
+        }
+      : praznaMetrika<number>('srce', 'Srce', 'Povprečni utrip danes');
+
+  const prehranaRaw = zdravje?.podatki.prehranaKcal ?? null;
+  const prehrana: Metrika<number> =
+    zdravje && prehranaRaw !== null && prehranaRaw > 0
+      ? {
+          id: 'prehrana',
+          naslov: 'Prehrana',
+          vrednost: Math.round(prehranaRaw),
+          available: true,
+          source: zdravje.source,
+          enota: 'kcal',
+          opis: 'Energija hrane danes',
+        }
+      : praznaMetrika<number>(
+          'prehrana',
+          'Prehrana',
+          'Energija hrane danes'
+        );
+
   const koledarMetrika: Metrika<KoledarskiDogodek[]> = koledar
     ? {
         id: 'koledar',
@@ -587,6 +645,8 @@ export function sestaviMetrike(vhod: {
     spanec,
     vadbe,
     voda,
+    srce,
+    prehrana,
     koledar: koledarMetrika,
     naloge,
     zaporedje,

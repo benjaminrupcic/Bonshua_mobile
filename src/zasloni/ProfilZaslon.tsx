@@ -312,7 +312,8 @@ export function ProfilZaslon() {
                   : 'Še ni sinhronizirano'}
             </Text>
             <Text style={stili.sinhronizacijaOpomba}>
-              Podatki se preberejo samo v branje iz povezanih virov.
+              Podatki se preberejo samo v branje iz povezanih virov. Če
+              dovoljenje še ni podeljeno, te bo aplikacija zanj vprašala.
             </Text>
           </View>
           <Pressable
@@ -544,7 +545,7 @@ export function ProfilZaslon() {
           </Text>
         </View>
       </View>
-      <Text style={stili.verzija}>Bonshua 1.0.0</Text>
+      <Text style={stili.verzija}>Bonshua 1.1.0</Text>
     </Zaslon>
   );
 }

@@ -97,37 +97,41 @@ export function ZdravjePonudnik({ children }: Props) {
     };
   }, []);
 
-  const izvediSinhronizacijo = useCallback(async () => {
-    if (!uporabnik) return;
+  const izvediSinhronizacijo = useCallback(
+    async (zahtevajDovoljenja = false) => {
+      if (!uporabnik) return;
 
-    const zaporedna = zaporednaSinhronizacija.current + 1;
-    zaporednaSinhronizacija.current = zaporedna;
-    setSinhroniziraSe(true);
+      const zaporedna = zaporednaSinhronizacija.current + 1;
+      zaporednaSinhronizacija.current = zaporedna;
+      setSinhroniziraSe(true);
 
-    try {
-      const adapter = pridobiPlatformniAdapter();
-      const novRezultat = await sinhronizirajVire({
-        datum: danes,
-        nastavitve,
-        adapter,
-      });
+      try {
+        const adapter = pridobiPlatformniAdapter();
+        const novRezultat = await sinhronizirajVire({
+          datum: danes,
+          nastavitve,
+          adapter,
+          zahtevajDovoljenja,
+        });
 
-      if (zaporedna !== zaporednaSinhronizacija.current) return;
+        if (zaporedna !== zaporednaSinhronizacija.current) return;
 
-      setRezultat(novRezultat);
-      setStatusi(novRezultat.statusi);
-      setNazadnjaSinhronizacija(novRezultat.casSinhronizacije);
-    } catch (napaka) {
-      console.warn(
-        'Bonshua: sinhronizacija zdravja in koledarja ni uspela.',
-        napaka
-      );
-    } finally {
-      if (zaporedna === zaporednaSinhronizacija.current) {
-        setSinhroniziraSe(false);
+        setRezultat(novRezultat);
+        setStatusi(novRezultat.statusi);
+        setNazadnjaSinhronizacija(novRezultat.casSinhronizacije);
+      } catch (napaka) {
+        console.warn(
+          'Bonshua: sinhronizacija zdravja in koledarja ni uspela.',
+          napaka
+        );
+      } finally {
+        if (zaporedna === zaporednaSinhronizacija.current) {
+          setSinhroniziraSe(false);
+        }
       }
-    }
-  }, [uporabnik, danes, nastavitve]);
+    },
+    [uporabnik, danes, nastavitve]
+  );
 
   const imeUporabnika = uporabnik?.ime ?? null;
 
@@ -175,7 +179,8 @@ export function ZdravjePonudnik({ children }: Props) {
   }, []);
 
   const sinhronizirajZdaj = useCallback(async () => {
-    await izvediSinhronizacijo();
+    // Ročna sinhronizacija edina sproži prošnje za manjkajoča dovoljenja.
+    await izvediSinhronizacijo(true);
   }, [izvediSinhronizacijo]);
 
   const lokalno = useMemo(() => {
