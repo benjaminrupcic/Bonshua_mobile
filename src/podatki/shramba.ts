@@ -5,6 +5,10 @@ import {
   PRIVZETA_TEMA,
   type IdTeme,
 } from '../teme';
+import {
+  PRIVZETE_NASTAVITVE,
+  type NastavitveVirov,
+} from '../storitve/zdravjeMost';
 import { NALOGE } from './naloge';
 
 // Ključi so usklajeni s spletno različico Bonshua:
@@ -13,6 +17,7 @@ import { NALOGE } from './naloge';
 const KLJUC_UPORABNIK = 'bonshua_uporabnik';
 const PREDPONA_AKTIVNOSTI = 'bonshua_aktivnosti_';
 const KLJUC_TEMA = 'bonshua_tema';
+const KLJUC_NASTAVITVE_VIROV = 'bonshua_zdravje_nastavitve';
 const GOSCI = 'gost';
 
 // Starejša ključa prejšnje različice te Android aplikacije (za migracijo).
@@ -208,6 +213,45 @@ export async function naloziTemo(): Promise<IdTeme> {
 
 export async function shraniTemo(tema: IdTeme): Promise<void> {
   await AsyncStorage.setItem(KLJUC_TEMA, tema);
+}
+
+// ---------- Povezani viri (Health Connect, koledar) ----------
+
+// Shranjene vklopljene/izklopljene povezave; ob napaki uporabi privzete.
+export async function naloziNastavitveVirov(): Promise<NastavitveVirov> {
+  try {
+    const surovo = await AsyncStorage.getItem(KLJUC_NASTAVITVE_VIROV);
+    if (!surovo) return PRIVZETE_NASTAVITVE;
+
+    const podatki: unknown = JSON.parse(surovo);
+    if (!jeObjekt(podatki)) return PRIVZETE_NASTAVITVE;
+
+    return {
+      healthConnect:
+        typeof podatki.healthConnect === 'boolean'
+          ? podatki.healthConnect
+          : PRIVZETE_NASTAVITVE.healthConnect,
+      koledar:
+        typeof podatki.koledar === 'boolean'
+          ? podatki.koledar
+          : PRIVZETE_NASTAVITVE.koledar,
+    };
+  } catch (napaka) {
+    console.warn(
+      'Bonshua: nastavitev povezanih virov ni bilo mogoče naložiti.',
+      napaka
+    );
+    return PRIVZETE_NASTAVITVE;
+  }
+}
+
+export async function shraniNastavitveVirov(
+  nastavitve: NastavitveVirov
+): Promise<void> {
+  await AsyncStorage.setItem(
+    KLJUC_NASTAVITVE_VIROV,
+    JSON.stringify(nastavitve)
+  );
 }
 
 // ---------- Uporabnik ----------

@@ -4,19 +4,21 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TemaPonudnik, useTema, useTemaStile } from './src/kontekst/TemaKontekst';
 import { BonshuaPonudnik, useBonshua } from './src/kontekst/BonshuaKontekst';
+import { ZdravjePonudnik } from './src/kontekst/ZdravjeKontekst';
 import type { Zavihek } from './src/vrste';
 import type { BarveTeme } from './src/teme';
 import { SpodnjaNavigacija } from './src/components/SpodnjaNavigacija';
 import { NalaganjeZaslon } from './src/zasloni/NalaganjeZaslon';
 import { PrijavaZaslon } from './src/zasloni/PrijavaZaslon';
 import { DomovZaslon } from './src/zasloni/DomovZaslon';
+import { NalogeZaslon } from './src/zasloni/NalogeZaslon';
 import { BambusZaslon } from './src/zasloni/BambusZaslon';
 import { VajeZaslon } from './src/zasloni/VajeZaslon';
 import { ReceptiZaslon } from './src/zasloni/ReceptiZaslon';
 import { StatistikaZaslon } from './src/zasloni/StatistikaZaslon';
 import { ProfilZaslon } from './src/zasloni/ProfilZaslon';
 
-// Glavno ogrodje: nalaganje -> prijava -> šest zavihkov s spodnjo navigacijo.
+// Glavno ogrodje: nalaganje -> prijava -> sedem zavihkov s spodnjo navigacijo.
 function Vsebina() {
   const { tema } = useTema();
   const { stili } = useTemaStile(ustvariStile);
@@ -38,7 +40,13 @@ function Vsebina() {
     vsebina = (
       <View style={stili.varen}>
         <View style={stili.vsebina}>
-          {zavihek === 'domov' ? <DomovZaslon /> : null}
+          {zavihek === 'domov' ? (
+            <DomovZaslon
+              onOdpriNaloge={() => setZavihek('naloge')}
+              onOdpriProfil={() => setZavihek('profil')}
+            />
+          ) : null}
+          {zavihek === 'naloge' ? <NalogeZaslon /> : null}
           {zavihek === 'bambus' ? <BambusZaslon /> : null}
           {zavihek === 'vaje' ? <VajeZaslon /> : null}
           {zavihek === 'recepti' ? <ReceptiZaslon /> : null}
@@ -63,7 +71,9 @@ export default function App() {
     <SafeAreaProvider>
       <TemaPonudnik>
         <BonshuaPonudnik>
-          <Vsebina />
+          <ZdravjePonudnik>
+            <Vsebina />
+          </ZdravjePonudnik>
         </BonshuaPonudnik>
       </TemaPonudnik>
     </SafeAreaProvider>

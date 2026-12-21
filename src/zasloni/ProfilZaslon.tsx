@@ -1,20 +1,33 @@
 import React from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from 'react-native';
 import { useBonshua } from '../kontekst/BonshuaKontekst';
 import { useTema, useTemaStile } from '../kontekst/TemaKontekst';
+import { useZdravje } from '../kontekst/ZdravjeKontekst';
 import { Zaslon } from '../components/Zaslon';
 import { GlavaZaslona } from '../components/GlavaZaslona';
 import {
   IkonaKljukica,
   IkonaKljucavnica,
+  IkonaKoledar,
   IkonaOdjava,
   IkonaOgenj,
   IkonaPonastavi,
+  IkonaSinhronizacija,
+  IkonaSrce,
 } from '../components/Ikone';
 import { Logotip } from '../components/Logotip';
 import { datumIzIso } from '../podatki/datum';
 import { oblikaDni, zacetnica } from '../podatki/besedila';
 import { STEVILO_NALOG } from '../podatki/naloge';
+import type { StanjeVira } from '../storitve/zdravjeMost';
 import type { BarveTeme } from '../teme';
 import { SEZNAM_TEM, razmiki, zaobljenost } from '../teme';
 
@@ -29,6 +42,14 @@ export function ProfilZaslon() {
     ponastaviDan,
     odjava,
   } = useBonshua();
+  const {
+    nastavitve,
+    statusi,
+    sinhroniziraSe,
+    nazadnjaSinhronizacija,
+    nastaviVir,
+    sinhronizirajZdaj,
+  } = useZdravje();
 
   if (!uporabnik) return null;
 
@@ -188,6 +209,130 @@ export function ProfilZaslon() {
         })}
       </View>
 
+      <Text style={stili.razdelekNaslovTema}>Povezane aplikacije</Text>
+      <View style={stili.povezaveKartica}>
+        {statusi.map((status, indeks) => {
+          const vklopljen =
+            status.id === 'health_connect'
+              ? nastavitve.healthConnect
+              : nastavitve.koledar;
+          const jePovezano = status.stanje === 'povezano';
+          const jeNapaka =
+            status.stanje === 'napaka' ||
+            status.stanje === 'dovoljenje_zavrnjeno';
+
+          return (
+            <React.Fragment key={status.id}>
+              {indeks > 0 ? <View style={stili.loclino} /> : null}
+              <View style={stili.povezavaVrstica}>
+                <View style={stili.povezavaIkona}>
+                  {status.id === 'health_connect' ? (
+                    <IkonaSrce velikost={20} barva={barve.poudarekTekst} />
+                  ) : (
+                    <IkonaKoledar
+                      velikost={20}
+                      barva={barve.poudarekTekst}
+                    />
+                  )}
+                </View>
+                <View style={stili.povezavaBesedilo}>
+                  <View style={stili.povezavaNaslovVrstica}>
+                    <Text style={stili.povezavaNaslov}>{status.naziv}</Text>
+                    <View
+                      style={[
+                        stili.statusOznaka,
+                        jePovezano && stili.statusOznakaPovezano,
+                        jeNapaka && stili.statusOznakaNapaka,
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          stili.statusBesedilo,
+                          jePovezano && stili.statusBesediloPovezano,
+                          jeNapaka && stili.statusBesediloNapaka,
+                        ]}
+                      >
+                        {oznakaStanja(status.stanje)}
+                      </Text>
+                    </View>
+                  </View>
+                  <Text style={stili.povezavaOpis}>{status.opis}</Text>
+                  <Text style={stili.povezavaSporocilo}>
+                    {status.sporocilo}
+                  </Text>
+                </View>
+                <Switch
+                  value={vklopljen}
+                  onValueChange={(vrednost) =>
+                    nastaviVir(status.id, vrednost)
+                  }
+                  trackColor={{ false: barve.obroba, true: barve.poudarek }}
+                  thumbColor={barve.tekst}
+                  ios_backgroundColor={barve.obroba}
+                  accessibilityRole="switch"
+                  accessibilityLabel={`Vklopi ali izklopi ${status.naziv}`}
+                  accessibilityState={{ checked: vklopljen }}
+                />
+              </View>
+            </React.Fragment>
+          );
+        })}
+
+        <View style={stili.loclino} />
+        <View style={stili.sinhronizacijaNoga}>
+          <View style={stili.sinhronizacijaBesedilo}>
+            <Text style={stili.sinhronizacijaStanje}>
+              {sinhroniziraSe
+                ? 'Sinhroniziram ...'
+                : nazadnjaSinhronizacija
+                  ? `Nazadnja sinhronizacija: ${casSinhronizacije(nazadnjaSinhronizacija)}`
+                  : 'Še ni sinhronizirano'}
+            </Text>
+            <Text style={stili.sinhronizacijaOpomba}>
+              Podatki se preberejo samo v branje iz povezanih virov.
+            </Text>
+          </View>
+          <Pressable
+            onPress={() => {
+              sinhronizirajZdaj().catch((napaka) => {
+                console.warn(
+                  'Bonshua: ročna sinhronizacija virov ni uspela.',
+                  napaka
+                );
+                Alert.alert(
+                  'Napaka',
+                  'Sinhronizacija trenutno ni uspela. Poskusi znova.'
+                );
+              });
+            }}
+            disabled={sinhroniziraSe}
+            style={({ pressed }) => [
+              stili.sinhronizacijaGumb,
+              pressed && stili.pritisnjeno,
+              sinhroniziraSe && stili.gumbOnemogocen,
+            ]}
+            accessibilityRole="button"
+            accessibilityLabel="Sinhroniziraj zdaj"
+            accessibilityState={{ disabled: sinhroniziraSe }}
+          >
+            {sinhroniziraSe ? (
+              <ActivityIndicator
+                size="small"
+                color={barve.tekstNaPrimarni}
+              />
+            ) : (
+              <IkonaSinhronizacija
+                velikost={15}
+                barva={barve.tekstNaPrimarni}
+              />
+            )}
+            <Text style={stili.sinhronizacijaGumbBesedilo}>
+              Sinhroniziraj
+            </Text>
+          </Pressable>
+        </View>
+      </View>
+
       <Text style={stili.razdelekNaslov}>NASTAVITVE</Text>
       <View style={stili.akcijeKartica}>
         <Pressable
@@ -258,6 +403,33 @@ export function ProfilZaslon() {
       <Text style={stili.verzija}>Bonshua 1.0.0</Text>
     </Zaslon>
   );
+}
+
+function oznakaStanja(stanje: StanjeVira): string {
+  switch (stanje) {
+    case 'povezano':
+      return 'Povezano';
+    case 'ni_povezano':
+      return 'Ni povezano';
+    case 'dovoljenje_zavrnjeno':
+      return 'Brez dovoljenja';
+    case 'izklopljeno':
+      return 'Izklopljeno';
+    case 'ni_na_voljo':
+      return 'Ni na voljo';
+    case 'napaka':
+      return 'Napaka';
+    default:
+      return '';
+  }
+}
+
+function casSinhronizacije(zapis: string): string {
+  const datum = new Date(zapis);
+  if (Number.isNaN(datum.getTime())) return 'neznan čas';
+  const ure = String(datum.getHours()).padStart(2, '0');
+  const minute = String(datum.getMinutes()).padStart(2, '0');
+  return `${ure}:${minute}`;
 }
 
 function ustvariStile(barve: BarveTeme) {
@@ -428,6 +600,120 @@ function ustvariStile(barve: BarveTeme) {
       borderRadius: 11,
       borderWidth: 2,
       borderColor: barve.obrobaMocna,
+    },
+    povezaveKartica: {
+      backgroundColor: barve.kartica,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+      borderRadius: zaobljenost.lg,
+      overflow: 'hidden',
+      marginBottom: 16,
+    },
+    povezavaVrstica: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: razmiki.md,
+      padding: razmiki.lg,
+    },
+    povezavaIkona: {
+      width: 38,
+      height: 38,
+      borderRadius: 12,
+      backgroundColor: barve.povrsina,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    povezavaBesedilo: {
+      flex: 1,
+    },
+    povezavaNaslovVrstica: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: 6,
+    },
+    povezavaNaslov: {
+      color: barve.tekst,
+      fontSize: 14.5,
+      fontWeight: '700',
+    },
+    statusOznaka: {
+      borderRadius: zaobljenost.polna,
+      paddingHorizontal: 8,
+      paddingVertical: 3,
+      backgroundColor: barve.povrsina,
+      borderWidth: 1,
+      borderColor: barve.obroba,
+    },
+    statusOznakaPovezano: {
+      backgroundColor: barve.primarna,
+      borderColor: barve.primarna,
+    },
+    statusOznakaNapaka: {
+      backgroundColor: barve.kartica,
+      borderColor: barve.opozorilo,
+    },
+    statusBesedilo: {
+      color: barve.tekstMehki,
+      fontSize: 10,
+      fontWeight: '800',
+      letterSpacing: 0.3,
+    },
+    statusBesediloPovezano: {
+      color: barve.tekstNaPrimarni,
+    },
+    statusBesediloNapaka: {
+      color: barve.opozorilo,
+    },
+    povezavaOpis: {
+      color: barve.tekstMehki,
+      fontSize: 12,
+      lineHeight: 17,
+      marginTop: 4,
+    },
+    povezavaSporocilo: {
+      color: barve.tekstTemen,
+      fontSize: 11.5,
+      lineHeight: 16,
+      marginTop: 3,
+    },
+    sinhronizacijaNoga: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: razmiki.md,
+      padding: razmiki.lg,
+    },
+    sinhronizacijaBesedilo: {
+      flex: 1,
+    },
+    sinhronizacijaStanje: {
+      color: barve.tekst,
+      fontSize: 12.5,
+      fontWeight: '700',
+    },
+    sinhronizacijaOpomba: {
+      color: barve.tekstMehki,
+      fontSize: 11,
+      lineHeight: 15,
+      marginTop: 2,
+    },
+    sinhronizacijaGumb: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 6,
+      minHeight: 40,
+      paddingHorizontal: 14,
+      borderRadius: zaobljenost.md,
+      backgroundColor: barve.primarna,
+    },
+    gumbOnemogocen: {
+      opacity: 0.6,
+    },
+    sinhronizacijaGumbBesedilo: {
+      color: barve.tekstNaPrimarni,
+      fontSize: 12.5,
+      fontWeight: '800',
     },
     akcijeKartica: {
       backgroundColor: barve.kartica,

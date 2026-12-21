@@ -229,6 +229,80 @@ export function IkonaOdjava(props: LastnostiIkone) {
   );
 }
 
+// ---------- Ikone za statistiko in povezane vire ----------
+
+export function IkonaSeznam(props: LastnostiIkone) {
+  return (
+    <Okvir {...props}>
+      <Rect x="5" y="3" width="14" height="18" rx="2.5" />
+      <Path d="M9 8 H15" />
+      <Path d="M9 12 H15" />
+      <Path d="M9 16 H13" />
+    </Okvir>
+  );
+}
+
+export function IkonaKoraki(props: LastnostiIkone) {
+  return (
+    <Okvir {...props}>
+      <Path d="M7 4 C5.5 5.5 5 8 5.5 10.5 C6 13 7.5 14 9 14 C10.5 14 11 12.5 11 10.5 C11 8 10 5.5 9 4 C8.5 3.4 7.5 3.4 7 4 Z" />
+      <Path d="M5.8 17 C5.8 15.8 7 15 8.2 15.2 C9.6 15.4 10.5 16.2 10.5 17.5 C10.5 19 9.4 20 8.2 20 C6.8 20 5.8 18.8 5.8 17 Z" />
+      <Path d="M16 7 C14.8 8.3 14.4 10.4 14.8 12.4 C15.2 14.5 16.4 15.4 17.6 15.4 C18.8 15.4 19.3 14.1 19.3 12.4 C19.3 10.4 18.5 8.3 17.6 7 C17.2 6.5 16.4 6.5 16 7 Z" />
+      <Circle cx="17.4" cy="18.2" r="2.2" />
+    </Okvir>
+  );
+}
+
+export function IkonaSpanec(props: LastnostiIkone) {
+  return (
+    <Okvir {...props}>
+      <Path d="M20 14.5 C18.8 15.1 17.4 15.4 16 15.4 C11.9 15.4 8.6 12.1 8.6 8 C8.6 6.6 8.9 5.2 9.5 4 C6.1 5.5 3.8 8.8 3.8 12.6 C3.8 17.7 7.9 21.8 13 21.8 C16.4 21.8 19.4 20 21 17.2" />
+      <Path d="M17 3 V7 M15 5 H19" />
+    </Okvir>
+  );
+}
+
+export function IkonaVadba(props: LastnostiIkone) {
+  return (
+    <Okvir {...props}>
+      <Path d="M4 9 V15" />
+      <Path d="M7 7 V17" />
+      <Path d="M17 7 V17" />
+      <Path d="M20 9 V15" />
+      <Path d="M7 12 H17" />
+    </Okvir>
+  );
+}
+
+export function IkonaSinhronizacija(props: LastnostiIkone) {
+  return (
+    <Okvir {...props}>
+      <Path d="M20 5 V10 H15" />
+      <Path d="M4 19 V14 H9" />
+      <Path d="M18.4 10 A7 7 0 0 0 6.2 7.2" />
+      <Path d="M5.6 14 A7 7 0 0 0 17.8 16.8" />
+    </Okvir>
+  );
+}
+
+export function IkonaSrce(props: LastnostiIkone) {
+  return (
+    <Okvir {...props}>
+      <Path d="M12 20.5 C7 16.5 3 13.2 3 8.9 C3 6.2 5.1 4.2 7.7 4.2 C9.5 4.2 11.1 5.2 12 6.8 C12.9 5.2 14.5 4.2 16.3 4.2 C18.9 4.2 21 6.2 21 8.9 C21 13.2 17 16.5 12 20.5 Z" />
+      <Path d="M6 12 H9 L10.5 9.5 L13 14.5 L14.5 12 H18" />
+    </Okvir>
+  );
+}
+
+export function IkonaPovezava(props: LastnostiIkone) {
+  return (
+    <Okvir {...props}>
+      <Path d="M10 14 C10.8 15 12 15.5 13.2 15.2 C14 15 14.7 14.5 15.2 13.8 L18.4 10.6 C19.6 9.4 19.6 7.5 18.4 6.3 C17.2 5.1 15.3 5.1 14.1 6.3 L12.4 8" />
+      <Path d="M14 10 C13.2 9 12 8.5 10.8 8.8 C10 9 9.3 9.5 8.8 10.2 L5.6 13.4 C4.4 14.6 4.4 16.5 5.6 17.7 C6.8 18.9 8.7 18.9 9.9 17.7 L11.6 16" />
+    </Okvir>
+  );
+}
+
 // Vrne ikono glede na vrsto jutranje aktivnosti.
 export function IkonaNaloge({
   vrsta,

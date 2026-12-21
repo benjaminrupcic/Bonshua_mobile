@@ -10,15 +10,17 @@ type Props = {
   vrednost: string;
   enota?: string;
   oznaka: string;
+  vir?: string;
 };
 
-// Manjša kartica s številko za zaslon Statistika.
+// Manjša kartica s številko za statistiko.
 export function KarticaStatistike({
   ikona,
   ozadjeIkone,
   vrednost,
   enota,
   oznaka,
+  vir,
 }: Props) {
   const { stili } = useTemaStile(ustvariStile);
 
@@ -32,6 +34,7 @@ export function KarticaStatistike({
         {enota ? <Text style={stili.enota}>{enota}</Text> : null}
       </View>
       <Text style={stili.oznaka}>{oznaka}</Text>
+      {vir ? <Text style={stili.vir}>{vir}</Text> : null}
     </View>
   );
 }
@@ -77,6 +80,14 @@ function ustvariStile(barve: BarveTeme) {
       fontSize: 12,
       lineHeight: 16,
       marginTop: 3,
+    },
+    vir: {
+      color: barve.tekstTemen,
+      fontSize: 9.5,
+      fontWeight: '700',
+      letterSpacing: 0.7,
+      textTransform: 'uppercase',
+      marginTop: 7,
     },
   });
 }

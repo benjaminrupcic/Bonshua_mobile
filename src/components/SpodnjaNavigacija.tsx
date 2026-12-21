@@ -9,6 +9,7 @@ import {
   IkonaDomov,
   IkonaProfil,
   IkonaRaztezanje,
+  IkonaSeznam,
   IkonaStatistika,
   IkonaZajtrk,
 } from './Ikone';
@@ -20,6 +21,7 @@ type Props = {
 
 const ZAVIHKI: Array<{ id: Zavihek; naziv: string }> = [
   { id: 'domov', naziv: 'Domov' },
+  { id: 'naloge', naziv: 'Naloge' },
   { id: 'bambus', naziv: 'Bambus' },
   { id: 'vaje', naziv: 'Vaje' },
   { id: 'recepti', naziv: 'Recepti' },
@@ -31,6 +33,8 @@ function ikonaZavihka(id: Zavihek, barva: string) {
   switch (id) {
     case 'domov':
       return <IkonaDomov barva={barva} velikost={20} />;
+    case 'naloge':
+      return <IkonaSeznam barva={barva} velikost={20} />;
     case 'bambus':
       return <IkonaBambus barva={barva} velikost={20} />;
     case 'vaje':
@@ -46,7 +50,7 @@ function ikonaZavihka(id: Zavihek, barva: string) {
   }
 }
 
-// Spodnja navigacija s šestimi zavihki.
+// Spodnja navigacija s sedmimi zavihki.
 export function SpodnjaNavigacija({ izbran, onIzberi }: Props) {
   const { barve, stili } = useTemaStile(ustvariStile);
 
@@ -99,7 +103,7 @@ function ustvariStile(barve: BarveTeme) {
     },
     vrstica: {
       flexDirection: 'row',
-      paddingHorizontal: 4,
+      paddingHorizontal: 2,
       paddingTop: 7,
       paddingBottom: 5,
     },
@@ -124,7 +128,7 @@ function ustvariStile(barve: BarveTeme) {
     },
     napis: {
       color: barve.tekstTemen,
-      fontSize: 9.5,
+      fontSize: 9,
       fontWeight: '600',
       marginTop: 3,
     },

@@ -34,6 +34,7 @@ export type Uporabnik = {
 
 export type Zavihek =
   | 'domov'
+  | 'naloge'
   | 'bambus'
   | 'vaje'
   | 'recepti'
